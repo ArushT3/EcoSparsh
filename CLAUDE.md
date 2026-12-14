@@ -2,6 +2,8 @@
 
 Website for ECO Sparsh, an elder care initiative of Rotary Bangalore Oasis (Bengaluru, India). It is a static site with no framework, hosted on GitHub Pages. This file is the handover for whoever works on it next.
 
+**Everything here is about the website, except the last section.** The owner also has a PowerPoint presentation, which is a separate project. See "Separate from the website: the PowerPoint presentation" at the end.
+
 - **Live site:** https://arusht3.github.io/EcoSparsh/
 - **Status:** the redesign (new pages, colours, menu, animations) was approved by the owner and published on 14 December 2026. What is left is under "Open questions for the owner" at the end.
 - **This repo is public, and the whole folder is served on the live site, including this file.** Do not put private details in any file here.
@@ -94,3 +96,24 @@ Main source: the deck "ECO Sparsh_Profile_Rev 13" (owner's Desktop, not in this 
 3. Confirm that the Senior Circle coordinators named on `elder-care` are happy to be listed.
 4. Contact details are still needed for Sunanda, Raksha Hospital and Maarga MindCare on `directories`, plus the resources listed there as "Coming to this page".
 5. Photos are missing for Ramana Annavarapu, N.N. Harish Uthaiah and Ruhina Saif (initials are shown). To add one, save a square JPG in `images/team/` and set `photo` in `team.json`.
+
+---
+
+## Separate from the website: the PowerPoint presentation
+
+**The presentation is not part of this website.** It is not in this repo, the site does not use or link to it, and `npm run build` does not touch it. Changing one does not change the other. The website's design, build and menu rules above do not apply to the deck, and the deck's rules below do not apply to the website. If a request says "the presentation", "the deck" or "slides", work on the PowerPoint file and leave this repo alone.
+
+- **Current file:** `ECO Sparsh_Profile_Rev 16.pptx` on the owner's Desktop (74 slides, 14 December 2026). It is a redesign of the Rev 13 PDF. Revs 14 and 15 are older drafts.
+- **Never add the deck to this repo.** The repo is public, and the deck contains donor names, amounts and funding requests.
+- **Edit the `.pptx` directly.** The scripts that first generated it were temporary and were not kept. Save changes as a new revision number so the owner can compare, and do not overwrite their copy.
+- **It must stay editable in PowerPoint:** real text boxes, tables and charts, never slides flattened into pictures.
+
+**Rules from the owner for the deck**
+
+- Nothing decorative behind the content: no beads, dots, coloured circles or tinted boxes. The owner removed them because they clashed with the text ("this is a presentation"). This is the opposite of the website, where the bead motif is wanted.
+- The coloured strands appear on the cover only. Section title slides are plain dark teal.
+- The names are the same in both: always **ECO Sparsh** and **Sunanda**.
+
+**Look:** white slides, Trebuchet MS headings, Arial body, headings and icons in one blue, key numbers in orange. The colours are stored in the file's theme.
+
+**Do not judge the deck in macOS Preview or Quick Look.** They draw leftovers from earlier slides on later ones and swap pictures. A plain test deck did the same, so the fault is in macOS, not the file. Check it in Keynote or PowerPoint. To share it, export a PDF from Keynote. Rendering one slide at a time with `qlmanage` hides the bug, and Quick Look does not draw the two charts on slide 15.
