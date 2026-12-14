@@ -1,0 +1,230 @@
+/* ECO Sparsh. Source stylesheet: run "npm run build" to regenerate css/style.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Atkinson draws a slashed zero, which looks odd in "2050", so digits (U+30-39) come from Anek Latin. */
+@font-face { font-family: "Anek Latin"; src: url("../fonts/anek-latin.woff2") format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0-2F, U+3A-2FFF; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0-2F, U+3A-2FFF; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+0-2F, U+3A-2FFF; }
+
+@layer base {
+  /* 18px base: many of our readers are seniors. Everything below is in rem. */
+  html { font-size: 112.5%; scroll-behavior: smooth; scroll-padding-top: 7rem; }
+  body { @apply bg-white font-sans text-ink-soft antialiased; line-height: 1.65; }
+  h1, h2, h3 { @apply font-display text-ink; text-wrap: balance; }
+  h1 { @apply font-semibold; font-size: clamp(2.3rem, 5vw, 3.7rem); line-height: 1.04; letter-spacing: -0.015em; font-stretch: 108%; }
+  h2 { @apply font-semibold; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.1; letter-spacing: -0.01em; font-stretch: 105%; }
+  h3 { @apply text-[1.4rem] font-semibold leading-tight; }
+  main a:not([class]) { @apply text-blue-dark underline decoration-2 underline-offset-4 hover:text-ink; }
+  :focus-visible { outline: 3px solid #1B658F; outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: #F09A36; }
+  main:focus { outline: none; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .section { @apply py-16 md:py-24; }
+  /* Colour order: 1 page and section titles (ink), 2 intro text (ink), 3 sub-headings and key
+     numbers (the page's accent), 4 body text (ink-soft). Solid marigold is for the main action only.
+     Underlined blue always means a link. */
+  .accent-marigold { --accent: #AD5600; }
+  .accent-blue { --accent: #1B658F; }
+  .accent-leaf { --accent: #1C7A3E; }
+  .rows h3, .org-group h3, .entry h3, article > div > h3 { color: var(--accent); }
+  .lede { @apply max-w-prose text-[1.15rem] leading-relaxed text-ink; }
+  .on-dark .lede { color: inherit; }
+  .skip-link { @apply absolute left-4 top-0 z-[70] -translate-y-full rounded-b-lg bg-ink px-5 py-3 font-bold text-white focus:translate-y-0; }
+
+  /* Buttons */
+  .btn { @apply inline-flex min-h-[3.1rem] items-center justify-center rounded-full px-7 py-2.5 text-center font-display text-[1.1rem] font-semibold leading-tight; transition: background-color 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+  .btn-primary { @apply bg-marigold text-ink-deep hover:bg-[#FFB45C]; }
+  .btn-quiet { @apply border-2 border-ink/25 text-ink hover:border-ink hover:bg-blue-tint; }
+  .on-dark .btn-quiet { @apply border-white/50 text-white hover:border-white hover:bg-white/10; }
+
+  /* Beads */
+  .strand { @apply h-9 w-9 shrink-0; }
+  .banner-strand { @apply ml-5 mt-10 block h-14 w-auto sm:ml-8; } /* small and above the title on phones and tablets */
+  @media (min-width: 1024px) { .banner-strand { @apply pointer-events-none absolute m-0; right: -4rem; top: 50%; height: 22rem; transform: translateY(-50%); } }
+  @media (min-width: 1280px) { .banner-strand { height: 30rem; } }
+  .hero { @apply relative overflow-hidden bg-ink text-white; }
+  .hero-art { @apply block w-full; height: 23rem; }
+  @media (min-width: 1024px) { .hero-art { @apply absolute inset-y-0 right-0 h-full; width: 53%; } }
+  .hero-art text { font-family: "Anek Latin", sans-serif; font-size: 62px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+
+  /* Page header */
+  .page-head { @apply relative overflow-hidden; }
+  .page-head > .wrap { @apply relative pb-14 pt-6 lg:py-20; }
+  .page-head h1 { @apply max-w-[17ch]; }
+  .page-head .lede { @apply mt-5 max-w-[46ch]; }
+
+  /* Rows: title on the left, explanation on the right */
+  .rows > * { @apply relative grid gap-x-10 gap-y-2 py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]; }
+  .rows > *::before { content: ""; @apply absolute inset-x-0 top-0 h-0.5 bg-ink/10; }
+  .rows > *:last-child { @apply border-b-2 border-ink/10; }
+  .rows p { @apply max-w-prose text-[1.06rem]; }
+  .rows .lede { @apply text-[1.15rem]; }
+
+  .status { @apply inline-block rounded-full bg-[#CFE7F4] px-3.5 py-1 text-[0.92rem] font-bold leading-snug text-blue-dark; }
+  .status-done { @apply bg-[#D5F0C8] text-leaf-dark; }
+  .photo { @apply w-full rounded-[2rem] object-cover; }
+
+  .bead-list { @apply space-y-3; }
+  .bead-list li { @apply relative pl-8; }
+  .bead-list li::before { content: ""; @apply absolute left-0 top-[0.5em] h-[0.6em] w-[1.1em] rotate-[41deg] rounded-full; background: var(--bead, #2F8FC4); }
+
+  /* Directory entries */
+  .entry { @apply border-t-2 border-ink/10 py-5; }
+  .entry .contact { @apply mt-1 inline-block font-display text-[1.6rem] font-semibold text-blue-dark underline decoration-2 underline-offset-4 hover:text-ink; }
+  .compiling { @apply mt-6 rounded-2xl bg-blue-tint px-6 py-4; }
+
+  /* People */
+  .person { @apply flex items-center gap-4 text-left; }
+  .avatar { @apply h-16 w-16 shrink-0 rounded-full object-cover; }
+  .avatar-lg { @apply h-24 w-24; }
+  .avatar-initials { @apply inline-flex items-center justify-center bg-blue-tint font-display text-xl font-semibold text-blue-dark; }
+  .person-name { @apply font-display text-[1.15rem] font-semibold leading-tight text-ink; }
+  .person-role { @apply leading-snug; }
+  .bio { @apply flex flex-col gap-4 sm:flex-row sm:gap-6; }
+
+  .footer-title { @apply mb-3 font-display text-[1.2rem]; letter-spacing: 0; line-height: 1.3; }
+  .footer-links { @apply space-y-2.5; }
+  .footer-links a { @apply text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink; }
+}
+
+/* ---------- Header and menu ---------- */
+.site-header { @apply sticky top-0 z-50 bg-white; box-shadow: 0 1px 0 rgb(10 58 79 / 0.12); }
+/* White, because the logo is drawn on white. The teal bar underneath closes the page. */
+.site-footer { @apply border-t-2 border-ink/10 bg-white; }
+.nav-item { @apply font-display text-ink; }
+.menu-button { @apply flex min-h-[3rem] items-center gap-2.5 rounded-full border-2 border-ink/20 px-4 font-display text-[1.1rem] font-semibold text-ink nav:hidden; }
+.menu-icon { @apply relative block h-[2.5px] w-5 rounded-full bg-ink; }
+.menu-icon::before, .menu-icon::after { content: ""; @apply absolute left-0 h-[2.5px] w-5 rounded-full bg-ink transition-transform duration-200; }
+.menu-icon::before { transform: translateY(-6px); }
+.menu-icon::after { transform: translateY(6px); }
+.menu-button[aria-expanded="true"] .menu-icon { @apply bg-transparent; }
+.menu-button[aria-expanded="true"] .menu-icon::before { transform: rotate(45deg); }
+.menu-button[aria-expanded="true"] .menu-icon::after { transform: rotate(-45deg); }
+.chevron { @apply h-2 w-3 transition-transform duration-200; }
+[aria-expanded="true"] > .chevron { transform: rotate(180deg); }
+.dropdown-title { @apply px-4 pb-2 text-ink-soft; }
+.drop-item { @apply flex items-center gap-4 rounded-2xl px-4 py-3 hover:bg-blue-tint; }
+.drop-item b { @apply block text-[1.15rem] font-semibold leading-tight; }
+.drop-item small { @apply block font-sans text-[0.95rem] leading-snug text-ink-soft; }
+.drop-plain { @apply block rounded-2xl px-4 py-3 text-[1.15rem] font-semibold leading-tight hover:bg-blue-tint; }
+.dropdown [aria-current] { @apply bg-blue-tint; }
+
+@media (max-width: 1279px) {
+  .site-header > div { @apply flex-wrap; }
+  .site-nav { @apply basis-full pb-4; max-height: calc(100vh - 6rem); overflow-y: auto; }
+  .js .site-nav:not(.is-open) { display: none; }
+  .site-nav > ul > li > .nav-item { @apply flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-[1.25rem] font-semibold; }
+  .site-nav > ul > li > .nav-item[data-current] { @apply bg-blue-tint; }
+  .js .has-dropdown:not(.is-open) .dropdown { display: none; }
+  .dropdown { @apply mb-2 ml-3 space-y-4 border-l-4 border-blue-tint pl-2 pt-2; }
+  .nav-cta { @apply mt-4 w-full; }
+}
+
+@media (min-width: 1280px) {
+  .site-nav > ul { @apply flex items-center; }
+  .site-nav > ul > li > .nav-item { @apply relative flex items-center gap-2 whitespace-nowrap rounded-full px-[clamp(0.55rem,0.95vw,0.8rem)] py-2.5 text-[1.12rem] font-medium leading-none transition-colors duration-200 hover:bg-blue-tint; }
+  /* The current page is marked with a strand of three beads, from the logo. */
+  .site-nav > ul > li > .nav-item[data-current] { @apply font-semibold; }
+  .site-nav > ul > li > .nav-item[data-current]::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 38px; height: 6px; transform: translateX(-50%);
+    background: linear-gradient(#F09A36 0 0) 0 0 / 12px 6px no-repeat, linear-gradient(#2F8FC4 0 0) 13px 0 / 12px 6px no-repeat, linear-gradient(#7ED957 0 0) 26px 0 / 12px 6px no-repeat; border-radius: 6px; }
+  .nav-cta { white-space: nowrap; padding-inline: 1.4rem; }
+  .has-dropdown { position: relative; }
+  .dropdown { @apply absolute left-1/2 top-full grid rounded-[1.75rem] bg-white p-4; width: 42rem; grid-template-columns: 1.55fr 1fr; gap: 1rem; margin-top: 1.1rem; box-shadow: 0 24px 60px -12px rgb(7 44 61 / 0.32), 0 0 0 1px rgb(10 58 79 / 0.08);
+    visibility: hidden; opacity: 0; transform: translate(-50%, -8px); transition: opacity 0.18s, transform 0.18s, visibility 0s 0.18s; }
+  .dropdown::before { content: ""; position: absolute; inset: -1.2rem 0 auto; height: 1.2rem; } /* keeps hover alive across the gap */
+  .has-dropdown.is-open .dropdown, html:not(.js) .has-dropdown:focus-within .dropdown, html:not(.js) .has-dropdown:hover .dropdown { visibility: visible; opacity: 1; transform: translate(-50%, 0); transition-delay: 0s; }
+  .dropdown-title { @apply pt-2; }
+  .dropdown-side { @apply rounded-[1.25rem] p-2; background: #F5FAFD; }
+}
+
+/* ---------- Bead charts ---------- */
+.people { display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(6px, 1.2vw, 12px); }
+.people i { aspect-ratio: 1; border-radius: 50%; background: #DDE8ED; }
+.people .is-now { background: #F09A36; }
+.people .is-2050 { background: #FFD9A8; box-shadow: inset 0 0 0 3px #F09A36; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #BFDDED; }
+.dots i.on { background: #1B658F; }
+.meter { height: 1.7rem; border-radius: 1rem; background: #BFDDED; overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 1rem; background: #1B658F; width: var(--v); transform-origin: left; }
+
+/* ---------- Organisation chart ---------- */
+.org { --line: #A9CFE3; text-align: center; }
+.org-node { display: inline-block; border-radius: 1.75rem; background: #fff; padding: 1rem 1.6rem 1rem 1rem; box-shadow: 0 0 0 2px var(--line); }
+.org-stem { width: 3px; height: 2rem; margin: 0 auto; background: var(--line); }
+.org-branches { display: grid; gap: 1.25rem; }
+.org-group { border-radius: 1.75rem; background: #fff; box-shadow: 0 0 0 2px var(--line); padding: 1.4rem; text-align: left; }
+.org-group h3 { margin-bottom: 1rem; }
+@media (min-width: 1024px) {
+  .org-branches { grid-template-columns: 2fr 1fr 1fr; gap: 1.5rem; position: relative; padding-top: 2rem; }
+  .org-branches::before { content: ""; position: absolute; top: 0; left: calc(25% - 0.75rem); right: calc(12.5% - 0.375rem); height: 3px; background: var(--line); }
+  .org-group { position: relative; }
+  .org-group::before { content: ""; position: absolute; left: 50%; top: -2rem; width: 3px; height: 2rem; background: var(--line); }
+}
+
+/* ---------- Motion ---------- */
+.wipe { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none; visibility: hidden; }
+.wipe > div { position: absolute; left: 50%; top: 50%; width: 280vmax; height: 170vmax; margin: -85vmax 0 0 -140vmax; transform: rotate(41deg); }
+.wipe i { position: absolute; left: 0; right: 0; height: 35%; border-radius: 999vmax; transform: translateX(-102%); }
+.wipe i:nth-child(1) { top: 0; background: #F09A36; --d: 0ms; }
+.wipe i:nth-child(2) { top: 32.5%; background: #2F8FC4; --d: 60ms; z-index: 1; }
+.wipe i:nth-child(3) { top: 65%; background: #7ED957; --d: 30ms; }
+
+[data-count] { font-variant-numeric: tabular-nums; }
+.site-header { transition: box-shadow 0.3s; }
+.site-header.is-scrolled { box-shadow: 0 10px 30px -14px rgb(7 44 61 / 0.35); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page opening: title, intro and buttons settle into place. Never fully hidden, even if paused. */
+  .hero h1, .hero .lede, .hero .lede + div, .page-head h1, .page-head .lede { animation: settle 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .hero .lede, .page-head .lede { animation-delay: 0.09s; }
+  .hero .lede + div { animation-delay: 0.18s; }
+
+  /* Scrolling: js/main.js adds .reveal only to things still below the screen, then .shown.
+     Text stays readable before it is revealed, so fast scrolling never shows a blank page. */
+  .reveal { opacity: 0.45; transform: translateY(26px); }
+  .reveal.shown { opacity: 1; transform: none; transition: opacity 0.6s var(--wait, 0ms), transform 0.7s var(--wait, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .photo.reveal { opacity: 1; transform: none; clip-path: inset(14% 10% 14% 10% round 2rem); }
+  .photo.reveal.shown { opacity: 1; clip-path: inset(0 round 2rem); transition: clip-path 0.9s var(--wait, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .rows > .reveal::before { transform: scaleX(0); transform-origin: left; }
+  .rows > .reveal.shown::before { transform: none; transition: transform 0.9s var(--wait, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .org-stem.reveal { opacity: 1; transform: scaleY(0); transform-origin: top; }
+  .org-stem.reveal.shown { transform: none; transition: transform 0.4s var(--wait, 0ms) ease-out; }
+
+  /* Things you can press respond to you */
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -10px rgb(7 44 61 / 0.5); }
+  .btn:active { transform: translateY(0) scale(0.98); box-shadow: none; }
+  a.lift { transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s; }
+  a.lift:hover { transform: translateY(-4px); }
+  .strand { transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.6, 1); }
+  .drop-item:hover .strand, article:hover > div .strand { transform: translate(4px, 4px) scale(1.1); }
+  .is-leaving .wipe, .is-arriving .wipe { visibility: visible; }
+  .is-leaving .wipe i { animation: wipe-in 380ms var(--d) cubic-bezier(0.5, 0, 0.2, 1) both; }
+  .is-arriving .wipe i { animation: wipe-out 520ms var(--d) cubic-bezier(0.6, 0, 0.3, 1) both; }
+
+  /* Home: the strands slide along their own diagonal until they line up and touch. */
+  .hero-strand { animation: touch 1.2s calc(0.1s + var(--i) * 60ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  @media (min-width: 1024px) { .banner-strand { animation: strand-in 0.9s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; } }
+  .is-arriving .banner-strand { animation-delay: 0.4s; }
+  .is-arriving .hero-strand { animation-delay: calc(0.35s + var(--i) * 60ms); }
+
+  /* Charts fill once, when first scrolled into view. */
+  .js .people:not(.seen) .is-2050 { opacity: 0; transform: scale(0.3); }
+  .people .is-2050 { transition: opacity 0.4s, transform 0.5s cubic-bezier(0.3, 1.5, 0.6, 1); transition-delay: calc(0.5s + var(--n) * 90ms); }
+  .js .meter:not(.seen) i { transform: scaleX(0); }
+  .meter i { transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@keyframes wipe-in { from { transform: translateX(-102%); } to { transform: none; } }
+@keyframes wipe-out { from { transform: none; } to { transform: translateX(102%); } }
+@keyframes settle { from { opacity: 0.25; transform: translateY(22px); } }
+@keyframes touch { from { transform: translate(calc(var(--dir) * 112px), calc(var(--dir) * 95px)); } }
+@keyframes strand-in { from { transform: translate(-9rem, calc(-50% - 7.8rem)); } }
+
+@media print { .site-header, .wipe, footer, .banner-strand { display: none; } }
