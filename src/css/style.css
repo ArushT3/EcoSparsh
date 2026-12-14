@@ -122,25 +122,28 @@
   .site-nav > ul > li > .nav-item { @apply flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-[1.25rem] font-semibold; }
   .site-nav > ul > li > .nav-item[data-current] { @apply bg-blue-tint; }
   .js .has-dropdown:not(.is-open) .dropdown { display: none; }
-  .dropdown { @apply mb-2 ml-3 space-y-4 border-l-4 border-blue-tint pl-2 pt-2; }
+  .dropdown { @apply mb-2 ml-3 border-l-4 border-blue-tint pl-2 pt-2; }
   .nav-cta { @apply mt-4 w-full; }
 }
 
 @media (min-width: 1280px) {
+  /* Logo and menu sit together in the middle, a short gap apart. The header may run wider than the page so the menu text can stay large. */
+  .site-header > .wrap { max-width: none; padding-inline: 1rem; justify-content: center; column-gap: clamp(1rem, calc(6vw - 3.1rem), 2.25rem); }
   .site-nav > ul { @apply flex items-center; }
-  .site-nav > ul > li > .nav-item { @apply relative flex items-center gap-2 whitespace-nowrap rounded-full px-[clamp(0.55rem,0.95vw,0.8rem)] py-2.5 text-[1.12rem] font-medium leading-none transition-colors duration-200 hover:bg-blue-tint; }
+  .site-nav > ul > li > .nav-item:not(.btn) { padding-inline: clamp(0.34rem, calc(3.2vw - 1.92rem), 0.95rem); } /* spacing grows with the screen */
+  .site-nav > ul > li > .nav-item { @apply relative flex items-center gap-1.5 whitespace-nowrap rounded-full py-2.5 text-[1.12rem] font-medium leading-none transition-colors duration-200 hover:bg-blue-tint; }
   /* The current page is marked with a strand of three beads, from the logo. */
   .site-nav > ul > li > .nav-item[data-current] { @apply font-semibold; }
   .site-nav > ul > li > .nav-item[data-current]::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 38px; height: 6px; transform: translateX(-50%);
     background: linear-gradient(#F09A36 0 0) 0 0 / 12px 6px no-repeat, linear-gradient(#2F8FC4 0 0) 13px 0 / 12px 6px no-repeat, linear-gradient(#7ED957 0 0) 26px 0 / 12px 6px no-repeat; border-radius: 6px; }
-  .nav-cta { white-space: nowrap; padding-inline: 1.4rem; }
+  .nav-cta { white-space: nowrap; padding-inline: 1.25rem; }
   .has-dropdown { position: relative; }
-  .dropdown { @apply absolute left-1/2 top-full grid rounded-[1.75rem] bg-white p-4; width: 42rem; grid-template-columns: 1.55fr 1fr; gap: 1rem; margin-top: 1.1rem; box-shadow: 0 24px 60px -12px rgb(7 44 61 / 0.32), 0 0 0 1px rgb(10 58 79 / 0.08);
+  .dropdown { @apply absolute left-1/2 top-full rounded-[1.75rem] bg-white p-4; width: 26rem; margin-top: 1.1rem; box-shadow: 0 24px 60px -12px rgb(7 44 61 / 0.32), 0 0 0 1px rgb(10 58 79 / 0.08);
     visibility: hidden; opacity: 0; transform: translate(-50%, -8px); transition: opacity 0.18s, transform 0.18s, visibility 0s 0.18s; }
   .dropdown::before { content: ""; position: absolute; inset: -1.2rem 0 auto; height: 1.2rem; } /* keeps hover alive across the gap */
   .has-dropdown.is-open .dropdown, html:not(.js) .has-dropdown:focus-within .dropdown, html:not(.js) .has-dropdown:hover .dropdown { visibility: visible; opacity: 1; transform: translate(-50%, 0); transition-delay: 0s; }
   .dropdown-title { @apply pt-2; }
-  .dropdown-side { @apply rounded-[1.25rem] p-2; background: #F5FAFD; }
+  .dropdown-small { width: 16rem; }
 }
 
 /* ---------- Bead charts ---------- */

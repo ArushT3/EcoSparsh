@@ -6,48 +6,54 @@
   /* ---------- Menu ---------- */
   var menuButton = document.querySelector(".menu-button");
   var nav = document.getElementById("site-nav");
-  var drop = document.querySelector(".has-dropdown");
-  var dropButton = drop.querySelector("button");
-  var closeTimer;
+  var drops = [].slice.call(document.querySelectorAll(".has-dropdown")).map(function (el) {
+    return { el: el, button: el.querySelector("button"), timer: 0, byHover: false };
+  });
 
   function setMenu(open) {
     nav.classList.toggle("is-open", open);
     menuButton.setAttribute("aria-expanded", String(open));
     menuButton.querySelector(".menu-label").textContent = open ? "Close" : "Menu";
   }
-  function setDrop(open) {
-    clearTimeout(closeTimer);
-    drop.classList.toggle("is-open", open);
-    dropButton.setAttribute("aria-expanded", String(open));
+  function isOpen(drop) { return drop.el.classList.contains("is-open"); }
+  function setDrop(drop, open) {
+    clearTimeout(drop.timer);
+    if (!open) drop.byHover = false;
+    drop.el.classList.toggle("is-open", open);
+    drop.button.setAttribute("aria-expanded", String(open));
+    // Only one dropdown is open at a time.
+    if (open) drops.forEach(function (other) { if (other !== drop) setDrop(other, false); });
   }
 
   menuButton.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
 
-  // A mouse opens the dropdown on hover; touch and keyboard open it with a click.
-  var openedByHover = false;
-  drop.addEventListener("pointerenter", function (e) {
-    if (e.pointerType !== "mouse" || !desktop.matches) return;
-    clearTimeout(closeTimer);
-    if (!drop.classList.contains("is-open")) { openedByHover = true; setDrop(true); }
-  });
-  drop.addEventListener("pointerleave", function (e) {
-    if (e.pointerType !== "mouse" || !desktop.matches) return;
-    closeTimer = setTimeout(function () { setDrop(false); }, 250);
-  });
-  dropButton.addEventListener("click", function () {
-    // The first click after a hover should not shut the menu the person just saw open.
-    if (openedByHover) { openedByHover = false; setDrop(true); return; }
-    setDrop(!drop.classList.contains("is-open"));
-  });
-  drop.addEventListener("focusout", function (e) {
-    if (desktop.matches && e.relatedTarget && !drop.contains(e.relatedTarget)) setDrop(false);
-  });
-  document.addEventListener("click", function (e) {
-    if (desktop.matches && !drop.contains(e.target)) setDrop(false);
+  drops.forEach(function (drop) {
+    // A mouse opens a dropdown on hover; touch and keyboard open it with a click.
+    drop.el.addEventListener("pointerenter", function (e) {
+      if (e.pointerType !== "mouse" || !desktop.matches) return;
+      clearTimeout(drop.timer);
+      if (!isOpen(drop)) { setDrop(drop, true); drop.byHover = true; }
+    });
+    drop.el.addEventListener("pointerleave", function (e) {
+      if (e.pointerType !== "mouse" || !desktop.matches) return;
+      drop.timer = setTimeout(function () { setDrop(drop, false); }, 250);
+    });
+    drop.button.addEventListener("click", function () {
+      // The first click after a hover should not shut the menu the person just saw open.
+      if (drop.byHover) { drop.byHover = false; setDrop(drop, true); return; }
+      setDrop(drop, !isOpen(drop));
+    });
+    drop.el.addEventListener("focusout", function (e) {
+      if (desktop.matches && e.relatedTarget && !drop.el.contains(e.relatedTarget)) setDrop(drop, false);
+    });
+    document.addEventListener("click", function (e) {
+      if (desktop.matches && !drop.el.contains(e.target)) setDrop(drop, false);
+    });
   });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if (drop.classList.contains("is-open")) { setDrop(false); dropButton.focus(); }
+    var open = drops.filter(isOpen)[0];
+    if (open) { setDrop(open, false); open.button.focus(); }
     else if (nav.classList.contains("is-open")) { setMenu(false); menuButton.focus(); }
   });
 
@@ -67,7 +73,7 @@
   });
   // Returning with the Back button can restore the page mid-sweep.
   window.addEventListener("pageshow", function (e) {
-    if (e.persisted) { root.classList.remove("is-leaving", "is-arriving"); setDrop(false); setMenu(false); }
+    if (e.persisted) { root.classList.remove("is-leaving", "is-arriving"); drops.forEach(function (d) { setDrop(d, false); }); setMenu(false); }
   });
 
   /* ---------- Header lifts off the page once you scroll ---------- */

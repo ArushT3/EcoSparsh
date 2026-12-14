@@ -48,7 +48,7 @@ Tailwind is pinned to version 3 because the owner's Mac has Node 16. Version 4 n
 - `pillars` (overview), `elder-care`, `caregivers`, `mental-health`
 - `organisation` (chart, core team, bios), `stakeholders`
 
-The Pillars dropdown holds the three pillar pages, the overview, Organisation Chart and Stakeholders.
+The Pillars dropdown holds the three pillar pages and the overview. Organisation Chart and Stakeholders have their own dropdown, "Who We Are", because the owner does not want them under Pillars. The owner also tried the three pillars as an always-visible row under the menu and rejected it ("ugly"), so keep them in the dropdown.
 
 ## Design
 
@@ -68,7 +68,7 @@ The Pillars dropdown holds the three pillar pages, the overview, Organisation Ch
 - Headings use Anek Latin. Body uses Atkinson Hyperlegible, designed for low-vision readers. Digits come from Anek Latin because Atkinson's slashed zero looked odd in "2050". Fonts are self-hosted in `fonts/`.
 - **Home page colours:** deep teal (`ink`) leads in the hero. The sections below run cream, white, pale blue, cream. The closing call to action must not be teal or blue, because the footer already ends in a teal bar and the owner did not want blue on both sides of it. Marigold, blue and leaf are accents only. The owner rejected two earlier versions: a white hero ("barren"), and a light blue hero with many pastel strands, a solid marigold band and a light blue footer ("weird").
 - **Footer:** white with a teal bar underneath. The logo image has a white background, so only place it on white. The owner also rejected it in a white box on a dark footer.
-- The full menu shows from 1280px. Below that it becomes a Menu button.
+- The full menu shows from 1280px. Below that it becomes a Menu button. The owner does not want the menu text made smaller. To make room, the header may run wider than the page. The logo and menu sit together in the middle with a short gap, because the owner did not want blank space between them. If another item is ever needed, group Projects & Activities with On the Horizon (the owner's suggestion).
 - **Colour order:** (1) page and section titles in `ink`; (2) intro text (`.lede`) in `ink`; (3) sub-headings in the page's accent, and key numbers in orange `#C76A00` or `blue-dark`; (4) body text in `ink-soft`. Solid marigold is for the main action only, and underlined blue always means a link. The build sets each page's accent from its `{{banner:colour}}`, as `accent-*` on `<body>`. `#C76A00` only has enough contrast for large text.
 - **Motion:** strands sweep across on page change (about a second in total), hero strands slide together, charts fill once. On scroll, text rises into place, photos open out and row lines draw in. Numbers marked `data-count` count up to the figure in the HTML. Buttons, directory cards and strands respond to hover. All of it is off for `prefers-reduced-motion`.
 - **Content must never depend on an animation finishing to be visible.** Text waiting to be revealed (`.reveal`) sits at 45% opacity, not 0, because fast scrolling showed a blank page when it was fully hidden.
