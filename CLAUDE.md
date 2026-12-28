@@ -1,11 +1,11 @@
 # ECO Sparsh website
 
-Website for ECO Sparsh, an elder care initiative of Rotary Bangalore Oasis (Bengaluru, India). It is a static site with no framework, hosted on GitHub Pages. This file is the handover for whoever works on it next.
+Website for ECO Sparsh, an elder care initiative of Rotary Bangalore Oasis (Bengaluru, India). It is a static site with no framework, hosted on GitHub Pages. This file is the handover for whoever works on it next, whether a person or an AI agent. Read it all before changing anything, and update it when the owner makes a new decision.
 
 **Everything here is about the website, except the last section.** The owner also has a PowerPoint presentation, which is a separate project. See "Separate from the website: the PowerPoint presentation" at the end.
 
 - **Live site:** https://arusht3.github.io/EcoSparsh/
-- **Status:** the redesign (new pages, colours, menu, animations) was approved by the owner and published on 14 December 2026. What is left is under "Open questions for the owner" at the end.
+- **Status:** the redesign (new pages, colours, menu, animations) was published on 14 December 2026. The page header pictures, the current page change and the gliding menu dots followed on 28 December 2026. What is left is under "Open questions for the owner" at the end.
 - **This repo is public, and the whole folder is served on the live site, including this file.** Do not put private details in any file here.
 
 ## Rules from the owner
@@ -17,6 +17,7 @@ Website for ECO Sparsh, an elder care initiative of Rotary Bangalore Oasis (Beng
 - The home hero should show that ECO stands for Empathy, Compassion, Outreach. The slightly larger first letters, lined up down the strands, do this. Separate initials in white circles were rejected as too obvious.
 - There is no "Our Approach" section on the home page. It was removed on purpose.
 - The owner will supply the main photos. Do not put photos in prominent places such as the home hero or page headers.
+- The owner judges by looking. Show the result in the browser, change one thing at a time when asked for "a bit" more or less, and offer options when an idea has been rejected twice.
 - Test in the Claude app's built-in browser. Do not launch the owner's installed Chrome from a script, as it coincided with a macOS privacy pop-up.
 
 ## Editing
@@ -35,17 +36,21 @@ python3 -m http.server 4173   # preview at http://localhost:4173 (http, not http
 | Page text | `src/pages/<page>.html` |
 | Menu | `src/partials/header.html` |
 | Footer | `src/partials/footer.html` |
-| `<head>`, page shell, transition markup | `src/partials/layout.html` |
+| `<head>`, page shell, stripe markup, arrival timer | `src/partials/layout.html` |
 | People: names, roles, bios, photos | `src/data/team.json` |
 | Styles (Tailwind 3.4, `@apply`) | `src/css/style.css` |
 | Colours, fonts, breakpoints | `tailwind.config.js` |
-| Menu behaviour, transitions, chart animation | `js/main.js` (not generated, edit directly) |
+| Menu behaviour, menu dots, page change, loading ahead, chart animation | `js/main.js` (not generated, edit directly) |
 | Page header pictures (`{{scene:name}}`) | `scripts/scenes.js` |
 | Page builder and macros such as `{{strand:blue}}`, `{{person:id}}` | `scripts/build.js` (documented at the top) |
 
 Each page starts with a `---` block holding `title`, `description`, `nav` (the menu item to highlight) and `accent` (`marigold`, `blue` or `leaf`). To add a page, create it in `src/pages/` and link it in the header and footer.
 
 Tailwind is pinned to version 3 because the owner's Mac has Node 16. Version 4 needs Node 20.
+
+**Before you say it is done:** run `npm run build` and `npm run check`, then look at the page at about 390, 800, 1024 and 1440px wide.
+
+**Testing animations in the built-in browser:** when its pane is hidden it draws only a few frames a second, so timings come out far too slow. Count frames with `requestAnimationFrame` first, and only trust timings near 60 a second. A screenshot taken straight after a page opens often catches the animation halfway, so wait two or three seconds. To check one moment, pause `document.getAnimations()` and set `currentTime`.
 
 ## Pages
 
@@ -76,8 +81,25 @@ The Pillars dropdown holds the three pillar pages and the overview. Our Team and
 - **Footer:** white with a teal bar underneath. The logo image has a white background, so only place it on white. The owner also rejected it in a white box on a dark footer.
 - The full menu shows from 1280px. Below that it becomes a Menu button. The owner does not want the menu text made smaller. To make room, the header may run wider than the page. The logo and menu sit together in the middle with a short gap, because the owner did not want blank space between them. If another item is ever needed, group Projects & Activities with On the Horizon (the owner's suggestion).
 - **Colour order:** (1) page and section titles in `ink`; (2) intro text (`.lede`) in `ink`; (3) sub-headings in the page's accent, and key numbers in orange `#C76A00` or `blue-dark`; (4) body text in `ink-soft`. Solid marigold is for the main action only, and underlined blue always means a link. Each page sets its accent with `accent:` in its `---` block, which becomes `accent-*` on `<body>`. `#C76A00` only has enough contrast for large text.
-- **Motion:** the old page clears, three thick, solid stripes slash down across the middle of the empty screen, and only then does the new page appear, one piece after another (title, intro, picture, first section), while the menu stays still on top and its three dots glide to the new page (modelled on innov8tigers.in, at the owner's request). Keep it quick, with the title readable about half a second after the click: the owner found 1.7 seconds too long, and an earlier sweep that covered the screen felt slow. Stripes made of beads, and slim ones, were rejected. All pages are fetched in the background once one has loaded. Also: hero strands slide together, charts fill once. On scroll, text rises into place, photos open out and row lines draw in. Numbers marked `data-count` count up to the figure in the HTML. Buttons, directory cards and strands respond to hover. All of it is off for `prefers-reduced-motion`.
+- **Motion:** see "Page change" below for moving between pages. On the home page the hero strands slide together, and charts fill once. On scroll, text rises into place, photos open out and row lines draw in. Numbers marked `data-count` count up to the figure in the HTML. Buttons, directory cards and strands respond to hover. All of it is off for `prefers-reduced-motion`.
 - **Content must never depend on an animation finishing to be visible.** Text waiting to be revealed (`.reveal`) sits at 45% opacity, not 0, because fast scrolling showed a blank page when it was fully hidden. On a page change the pieces do start hidden, so a timer in `layout.html` shows them after two seconds whatever happens.
+
+### Page change
+
+Modelled on innov8tigers.in at the owner's request, and tuned with them step by step, so do not restyle it unasked. The order matters: the old page clears, three thick solid stripes slash down across the middle of the empty screen, and only then does the new page appear, piece by piece (title, intro, picture, first section).
+
+1. On a click, `js/main.js` adds `is-leaving` to `<html>` (page fades, `slash-in` runs), starts the menu dots gliding, saves both facts in `sessionStorage`, and follows the link after 230ms.
+2. On the new page, the script in the `<head>` (`layout.html`) finds the note and adds `is-arriving`. `slash-out` runs, then `enter` and `appear` bring the content in. After two seconds `arrived` switches these off, so nothing can stay hidden.
+3. The dots (`.nav-dots`, desktop only) carry on from the same point in their 500ms glide.
+
+- The 230ms in `main.js` matches the length of `slash-in` in `style.css`. Change them together.
+- Thickness and spacing are `--t` and `--gap` on `.wipe`. The stripes run underneath the menu so the dots stay visible.
+- **Keep it quick.** The title should be readable about half a second after the click, and everything in place by about one second. The owner found 1.7 seconds too long. The pages are only a few KB each and are all loaded ahead in the background, so any wait comes from the animation.
+- Rejected: a sweep that covers the whole screen, stripes made of beads, slim stripes, and stripes over the old page while it is still showing.
+
+### Page header pictures
+
+They are functions in `scripts/scenes.js`, drawn on an 800 x 560 canvas and allowed to spill past it. Run ground, hills and paths well beyond the bottom edge, because some widths show more of it. Use the skin tones and silver hair in `C`: blue or green faces looked odd, white hair vanishes on pale tints, and grey hair vanishes against the van window. A mother and son need similar skin tones, and people need two visible arms.
 
 **Adding the hero photo:** in `src/pages/index.html`, replace the `{{heroart}}` line as described in the comment above it, then build.
 
@@ -87,6 +109,7 @@ Main source: the deck "ECO Sparsh_Profile_Rev 13" (owner's Desktop, not in this 
 
 - **12% of Indians are seniors today, 20% by 2050:** the owner asked for these figures. UNFPA's India Ageing Report supports 2050 (20.8%). Published figures for today are nearer 11%, so UNFPA is cited only for 2050.
 - **North Bengaluru figures (45,000+, 35%, 68%)** and the 2,000+ trips and 1,200+ visits come from the Rashmi Sarathi proposal. The trips and visits are targets, not results, so keep the word "target".
+- **Owner's notes of 26 December 2026** added the Alzheimer's talk, the Dementia India Alliance membership, the L&T Raintree Caregivers' Circle, and the focus on villages around Rajankunte. The rest of those notes was already on the site.
 - **Left out on purpose:** individual donors and amounts, the sums requested for the new proposals, internal action items, and close-up photos of care home residents. Do not add these without asking.
 - The van photos in the deck are stock images of a US vehicle. Do not use them.
 - Check photos for banners with the old names before using them. A wide shot of the community camp was left out for this reason.
@@ -96,10 +119,11 @@ Main source: the deck "ECO Sparsh_Profile_Rev 13" (owner's Desktop, not in this 
 ## Open questions for the owner
 
 1. The L&T Raintree event is listed as "27 November" on `events`. The owner says it did not take place. Still to confirm: is it postponed (remove the date) or cancelled (remove the listing)?
-2. Confirm the spelling "Sunanda". The centre's own signboard in the deck reads "Sunandi".
-3. Confirm that the Senior Circle coordinators named on `elder-care` are happy to be listed.
-4. Contact details are still needed for Sunanda, Raksha Hospital and Maarga MindCare on `directories`, plus the resources listed there as "Coming to this page".
-5. Photos are missing for Ramana Annavarapu, N.N. Harish Uthaiah and Ruhina Saif (initials are shown). To add one, save a square JPG in `images/team/` and set `photo` in `team.json`.
+2. Confirm that a Caregivers' Circle is running at L&T Raintree (named on `projects` and `caregivers`), and that the speaker of the Alzheimer's talk on `projects` is happy to be named.
+3. Confirm the spelling "Sunanda". The centre's own signboard in the deck reads "Sunandi".
+4. Confirm that the Senior Circle coordinators named on `elder-care` are happy to be listed.
+5. Contact details are still needed for Sunanda, Raksha Hospital and Maarga MindCare on `directories`, plus the resources listed there as "Coming to this page".
+6. Photos are missing for Ramana Annavarapu, N.N. Harish Uthaiah and Ruhina Saif (initials are shown). To add one, save a square JPG in `images/team/` and set `photo` in `team.json`.
 
 ---
 
