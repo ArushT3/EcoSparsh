@@ -84,7 +84,7 @@
 
   /* ---------- Scroll reveals and counting numbers ---------- */
   if (!calm.matches && "IntersectionObserver" in window) {
-    var pieces = "h2, h3, .lede, .rows > *, .photo, .bio, .entry, .people, .org-node, .org-stem, .org-group, .bead-list, " +
+    var pieces = "h2, h3, .lede, .rows > *, .photo, .bio, .entry, .people, .bead-list, " +
       ".compiling, dl > div, ul > li, table, article, figure, p, .grid > div, .grid > a, img";
     var waiting = [];
     document.querySelectorAll("main > section:not(:first-child)").forEach(function (section) {

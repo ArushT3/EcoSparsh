@@ -13,6 +13,8 @@ Website for ECO Sparsh, an elder care initiative of Rotary Bangalore Oasis (Beng
 - **Never push, merge or open a PR without explicit permission.** A push to `main` deploys the live site through `.github/workflows/static.yml`.
 - The name is always **ECO Sparsh** (capital ECO, with a space). Never "EcoSparsh".
 - The elder care centre is always **Sunanda**. The older names "Sunandi" and "Sunidhi" refer to the same place and must not appear. Source decks still use the old names, so convert them when copying text.
+- On `stakeholders`, the founding club is listed as "Rotary Club of Bangalore Oasis". Elsewhere it is "Rotary Bangalore Oasis".
+- The home hero should show that ECO stands for Empathy, Compassion, Outreach. The slightly larger first letters, lined up down the strands, do this. Separate initials in white circles were rejected as too obvious.
 - There is no "Our Approach" section on the home page. It was removed on purpose.
 - The owner will supply the main photos. Do not put photos in prominent places such as the home hero or page headers.
 - Test in the Claude app's built-in browser. Do not launch the owner's installed Chrome from a script, as it coincided with a macOS privacy pop-up.
@@ -48,9 +50,9 @@ Tailwind is pinned to version 3 because the owner's Mac has Node 16. Version 4 n
 
 - `index`, `mission`, `projects`, `events` ("On the Horizon"), `directories`, `get-involved`
 - `pillars` (overview), `elder-care`, `caregivers`, `mental-health`
-- `organisation` (chart, core team, bios), `stakeholders`
+- `organisation` ("Our Team": core team, bios), `stakeholders`
 
-The Pillars dropdown holds the three pillar pages and the overview. Organisation Chart and Stakeholders have their own dropdown, "Who We Are", because the owner does not want them under Pillars. The owner also tried the three pillars as an always-visible row under the menu and rejected it ("ugly"), so keep them in the dropdown.
+The Pillars dropdown holds the three pillar pages and the overview. Our Team and Stakeholders have their own dropdown, "Who We Are", because the owner does not want them under Pillars. The owner also tried the three pillars as an always-visible row under the menu and rejected it ("ugly"), so keep them in the dropdown. Mental Health comes first wherever the pillars are listed. The executive committee chart was removed at the owner's request, so do not bring it back.
 
 ## Design
 
@@ -91,7 +93,7 @@ Main source: the deck "ECO Sparsh_Profile_Rev 13" (owner's Desktop, not in this 
 
 ## Open questions for the owner
 
-1. The L&T Raintree event is listed as "27 November" on `events`. If it has taken place, move it to `projects` with a result.
+1. The L&T Raintree event is listed as "27 November" on `events`. The owner says it did not take place. Still to confirm: is it postponed (remove the date) or cancelled (remove the listing)?
 2. Confirm the spelling "Sunanda". The centre's own signboard in the deck reads "Sunandi".
 3. Confirm that the Senior Circle coordinators named on `elder-care` are happy to be listed.
 4. Contact details are still needed for Sunanda, Raksha Hospital and Maarga MindCare on `directories`, plus the resources listed there as "Coming to this page".

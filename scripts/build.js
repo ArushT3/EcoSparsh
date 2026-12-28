@@ -36,24 +36,30 @@ const strand = (colour, cls) =>
 // Home hero: the logo's lattice of beads, carried on past the edge of the page.
 // Each strand sits 188 units below the last; each bead is one step (112, 95) along it.
 function heroArt() {
+  // Plain strands continue well past the frame, so wide screens are filled without cropping the words.
   const strands = [
+    ...[-8, -7, -6, -5, -4].map((row) => ({ row, from: -1 - 2 * row, colour: row % 2 ? "#114A62" : "#0F455C" })),
     { row: -3, from: 5, colour: "#114A62" },
     { row: -2, from: 3, colour: "#0F455C" },
     { row: -1, from: 1, colour: "#14526C" },
     { row: 0, from: 0, colour: "#F09A36", word: "Empathy", ink: "#072C3D" },
-    { row: 1, from: -1, colour: "#2479AB", word: "Compassion", ink: "#FFFFFF" },
-    { row: 2, from: -1, colour: "#7ED957", word: "Outreach", ink: "#072C3D" },
+    { row: 1, from: 0, colour: "#2479AB", word: "Compassion", ink: "#FFFFFF" },
+    { row: 2, from: 0, colour: "#7ED957", word: "Outreach", ink: "#072C3D" },
     { row: 3, from: -1, colour: "#14526C" },
+    { row: 4, from: -1, colour: "#0F455C" },
   ];
-  const groups = strands.map((s, i) => {
+  const groups = strands.map((s) => {
     const at = (k) => [207 + 112 * k, 98 + 95 * k + 188 * s.row];
     let d = "";
-    for (let k = s.from; k <= 8; k++) d += `M${at(k).join(" ")}l35 38`;
-    const [x, y] = at(s.from + 1);
-    const word = s.word ? `<text transform="translate(${x + 17} ${y + 19}) rotate(40.3)" fill="${s.ink}">${s.word}</text>` : "";
-    return `<g class="hero-strand" style="--i:${i};--dir:${i % 2 ? 1 : -1}"><path d="${d}" stroke="${s.colour}"/>${word}</g>`;
+    for (let k = s.from; k <= 17; k++) d += `M${at(k).join(" ")}l35 38`;
+    // Each word starts in the first bead with a larger initial, so E, C and O line up down the page.
+    const [x, y] = at(s.from).map((n, axis) => n + [17, 19][axis]);
+    const word = s.word
+      ? `<text transform="translate(${x} ${y}) rotate(40.3)" x="-34" y="24" fill="${s.ink}"><tspan class="hero-initial">${s.word[0]}</tspan>${s.word.slice(1)}</text>`
+      : "";
+    return `<g class="hero-strand" style="--i:${Math.max(0, s.row + 3)};--dir:${s.row % 2 ? -1 : 1}"><path d="${d}" stroke="${s.colour}"/>${word}</g>`;
   });
-  return `<svg class="hero-art" viewBox="20 0 740 700" preserveAspectRatio="xMinYMid slice" fill="none" stroke-width="124" stroke-linecap="round" aria-hidden="true" focusable="false">${groups.join("")}</svg>`;
+  return `<svg class="hero-art" viewBox="20 20 740 740" preserveAspectRatio="xMinYMid meet" fill="none" stroke-width="124" stroke-linecap="round" aria-hidden="true" focusable="false">${groups.join("")}</svg>`;
 }
 
 function avatar(p, cls) {
