@@ -40,9 +40,10 @@ python3 -m http.server 4173   # preview at http://localhost:4173 (http, not http
 | Styles (Tailwind 3.4, `@apply`) | `src/css/style.css` |
 | Colours, fonts, breakpoints | `tailwind.config.js` |
 | Menu behaviour, transitions, chart animation | `js/main.js` (not generated, edit directly) |
+| Page header pictures (`{{scene:name}}`) | `scripts/scenes.js` |
 | Page builder and macros such as `{{strand:blue}}`, `{{person:id}}` | `scripts/build.js` (documented at the top) |
 
-Each page starts with a `---` block holding `title`, `description` and `nav` (the menu item to highlight). To add a page, create it in `src/pages/` and link it in the header and footer.
+Each page starts with a `---` block holding `title`, `description`, `nav` (the menu item to highlight) and `accent` (`marigold`, `blue` or `leaf`). To add a page, create it in `src/pages/` and link it in the header and footer.
 
 Tailwind is pinned to version 3 because the owner's Mac has Node 16. Version 4 needs Node 20.
 
@@ -58,7 +59,7 @@ The Pillars dropdown holds the three pillar pages and the overview. Our Team and
 
 **Audience:** seniors, family caregivers, and Rotary, CSR and NGO partners. Keep text large (18px base), contrast high, click targets big and language plain.
 
-**Motif:** the logo mark is three strands of touching beads, and "sparsh" means touch. The beads appear in the home hero, page headers, list bullets, the current-page marker, the charts and the page transition. Use this motif instead of adding new decoration.
+**Motif:** the logo mark is three strands of touching beads, and "sparsh" means touch. The beads appear in the home hero, page headers, list bullets, the current-page marker and the charts. Use this motif instead of adding new decoration.
 
 | Token | Hex | Use |
 |---|---|---|
@@ -71,11 +72,12 @@ The Pillars dropdown holds the three pillar pages and the overview. Our Team and
 - White text does not have enough contrast on marigold or leaf. Use ink.
 - Headings use Anek Latin. Body uses Atkinson Hyperlegible, designed for low-vision readers. Digits come from Anek Latin because Atkinson's slashed zero looked odd in "2050". Fonts are self-hosted in `fonts/`.
 - **Home page colours:** deep teal (`ink`) leads in the hero. The sections below run cream, white, pale blue, cream. The closing call to action must not be teal or blue, because the footer already ends in a teal bar and the owner did not want blue on both sides of it. Marigold, blue and leaf are accents only. The owner rejected two earlier versions: a white hero ("barren"), and a light blue hero with many pastel strands, a solid marigold band and a light blue footer ("weird").
+- **Page headers:** the owner found the old headers, a single cropped strand on a pale tint, "barren". Each page now has its own picture about its subject, drawn only with beads: a sunrise (events), the care van passing seniors at an activity (projects), a senior and a caregiver walking hand in hand up a path to a lit house where friends wave (mission), people (Our Team), a son with his arm around his mother (caregivers), a weave (stakeholders), three columns, each carrying its own symbol: flower, rocking chair, care bag (pillars), two friends on a bench under a tree (elder care), shoots (mental health), raised hands (get involved), and a signpost whose boards link to the sections below (directories). Events and projects are on teal, the rest on tints. Directories and mental health must stay light, because a teal section follows them. Each picture should say at a glance what its page is about: a rangoli (projects), a garland (elder care) and two small people, a roof or a heart on top of the pillars were rejected, as were a house and a hand as symbols there. So were two strands touching and a flag on a hill (mission), two separate rings of rays around the sun (events) and tying the pictures to scrolling.
 - **Footer:** white with a teal bar underneath. The logo image has a white background, so only place it on white. The owner also rejected it in a white box on a dark footer.
 - The full menu shows from 1280px. Below that it becomes a Menu button. The owner does not want the menu text made smaller. To make room, the header may run wider than the page. The logo and menu sit together in the middle with a short gap, because the owner did not want blank space between them. If another item is ever needed, group Projects & Activities with On the Horizon (the owner's suggestion).
-- **Colour order:** (1) page and section titles in `ink`; (2) intro text (`.lede`) in `ink`; (3) sub-headings in the page's accent, and key numbers in orange `#C76A00` or `blue-dark`; (4) body text in `ink-soft`. Solid marigold is for the main action only, and underlined blue always means a link. The build sets each page's accent from its `{{banner:colour}}`, as `accent-*` on `<body>`. `#C76A00` only has enough contrast for large text.
-- **Motion:** strands sweep across on page change (about a second in total), hero strands slide together, charts fill once. On scroll, text rises into place, photos open out and row lines draw in. Numbers marked `data-count` count up to the figure in the HTML. Buttons, directory cards and strands respond to hover. All of it is off for `prefers-reduced-motion`.
-- **Content must never depend on an animation finishing to be visible.** Text waiting to be revealed (`.reveal`) sits at 45% opacity, not 0, because fast scrolling showed a blank page when it was fully hidden.
+- **Colour order:** (1) page and section titles in `ink`; (2) intro text (`.lede`) in `ink`; (3) sub-headings in the page's accent, and key numbers in orange `#C76A00` or `blue-dark`; (4) body text in `ink-soft`. Solid marigold is for the main action only, and underlined blue always means a link. Each page sets its accent with `accent:` in its `---` block, which becomes `accent-*` on `<body>`. `#C76A00` only has enough contrast for large text.
+- **Motion:** the old page clears, three thick, solid stripes slash down across the middle of the empty screen, and only then does the new page appear, one piece after another (title, intro, picture, first section), while the menu stays still on top and its three dots glide to the new page (modelled on innov8tigers.in, at the owner's request). Keep it quick, with the title readable about half a second after the click: the owner found 1.7 seconds too long, and an earlier sweep that covered the screen felt slow. Stripes made of beads, and slim ones, were rejected. All pages are fetched in the background once one has loaded. Also: hero strands slide together, charts fill once. On scroll, text rises into place, photos open out and row lines draw in. Numbers marked `data-count` count up to the figure in the HTML. Buttons, directory cards and strands respond to hover. All of it is off for `prefers-reduced-motion`.
+- **Content must never depend on an animation finishing to be visible.** Text waiting to be revealed (`.reveal`) sits at 45% opacity, not 0, because fast scrolling showed a blank page when it was fully hidden. On a page change the pieces do start hidden, so a timer in `layout.html` shows them after two seconds whatever happens.
 
 **Adding the hero photo:** in `src/pages/index.html`, replace the `{{heroart}}` line as described in the comment above it, then build.
 

@@ -57,23 +57,100 @@
     else if (nav.classList.contains("is-open")) { setMenu(false); menuButton.focus(); }
   });
 
-  /* ---------- Page change: three strands sweep across, then off the next page ---------- */
+  /* ---------- Load the other pages ahead, so they open at once ---------- */
+  var fetched = {};
+  function pathOf(link) { return link.pathname.replace(/\/$/, "/index.html"); }
+  function fetchAhead(link) {
+    if (!link || !window.fetch || link.origin !== location.origin || !/^https?:$/.test(link.protocol)) return;
+    if (pathOf(link) === pathOf(location) || fetched[link.pathname]) return;
+    fetched[link.pathname] = true;
+    fetch(link.href.split("#")[0], { priority: "low" }).catch(function () { fetched[link.pathname] = false; });
+  }
+  ["pointerover", "touchstart", "focusin"].forEach(function (type) {
+    document.addEventListener(type, function (e) { fetchAhead(e.target.closest && e.target.closest("a[href]")); }, { passive: true });
+  });
+  // Every page in the menu is only a few KB. Skip this for people who asked their browser to save data.
+  window.addEventListener("load", function () {
+    if (navigator.connection && navigator.connection.saveData) return;
+    setTimeout(function () { nav.querySelectorAll("a[href]").forEach(fetchAhead); }, 300);
+  });
+
+  /* ---------- The three dots under the current page glide along the menu ---------- */
+  var GLIDE = 500; // ms, carried on from one page to the next
+  var dots = document.createElement("span");
+  var here = nav.querySelector("[data-current]"), current = here;
+  dots.className = "nav-dots";
+  nav.appendChild(dots);
+  function spot(item) {
+    var a = item.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    return "translate(" + (a.left - n.left + a.width / 2 - 19) + "px, " + (a.bottom - n.top - 1) + "px)";
+  }
+  function placeDots() { if (current && desktop.matches) dots.style.transform = spot(current); }
+  function glide(from, startedAt) {
+    placeDots();
+    if (!desktop.matches || calm.matches || !dots.animate) return;
+    var move = dots.animate([{ transform: from }, { transform: dots.style.transform }], { duration: GLIDE, easing: "cubic-bezier(0.4, 0, 0.15, 1)" });
+    move.currentTime = Math.min(Math.max(Date.now() - startedAt, 0), GLIDE);
+  }
+  function setCurrent(item) {
+    if (current) current.removeAttribute("data-current");
+    current = item;
+    if (current) current.setAttribute("data-current", "");
+  }
+  function itemFor(link) { // a page inside a dropdown belongs to that dropdown's button
+    return [].slice.call(nav.querySelectorAll("ul > li")).filter(function (li) {
+      return [].slice.call(li.querySelectorAll("a[href]")).some(function (a) { return pathOf(a) === pathOf(link); });
+    }).map(function (li) { return li.querySelector(".nav-item, .btn"); })[0];
+  }
+  placeDots();
+  window.addEventListener("resize", placeDots);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeDots);
+  try { // finish the glide that began on the page before
+    var begun = JSON.parse(sessionStorage.getItem("dots"));
+    sessionStorage.removeItem("dots");
+    if (begun && Date.now() - begun.at < GLIDE) glide(begun.from, begun.at);
+  } catch (err) {}
+
+  /* ---------- Page change: the page clears, stripes slash across, the next page appears ---------- */
+  var wipe = document.querySelector(".wipe"), leaveTimer;
+  function endLeave() {
+    clearTimeout(leaveTimer);
+    root.classList.remove("is-leaving");
+    setCurrent(here);
+    placeDots();
+    try { sessionStorage.removeItem("wipe"); sessionStorage.removeItem("dots"); } catch (err) {}
+  }
   document.addEventListener("click", function (e) {
     var link = e.target.closest && e.target.closest("a[href]");
     if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (link.target || link.hasAttribute("download") || link.origin !== location.origin || !/^(https?|file):$/.test(link.protocol)) return;
-    if (link.pathname === location.pathname && link.hash) return;
-    if (calm.matches || root.classList.contains("is-leaving")) return;
+    if ((link.pathname === location.pathname && link.hash) || calm.matches) return;
+    try { sessionStorage.setItem("wipe", "1"); } catch (err) {} // tells the next page to finish the slash
+    clearTimeout(leaveTimer);
+    if (root.classList.contains("is-leaving")) return; // a second click goes straight there
     e.preventDefault();
-    try { sessionStorage.setItem("wipe", "1"); } catch (err) {}
-    root.classList.remove("is-arriving");
+    drops.forEach(function (d) { setDrop(d, false); });
+    setMenu(false);
+    var item = itemFor(link);
+    if (item && item !== current) {
+      var from = current ? spot(current) : spot(item);
+      setCurrent(item);
+      glide(from, Date.now());
+      try { sessionStorage.setItem("dots", JSON.stringify({ from: from, at: Date.now() })); } catch (err) {}
+    }
     root.classList.add("is-leaving");
-    setTimeout(function () { location.href = link.href; }, 440);
-    setTimeout(function () { root.classList.remove("is-leaving"); }, 5000); // if the next page never loads
+    leaveTimer = setTimeout(function () {
+      location.href = link.href;
+      leaveTimer = setTimeout(endLeave, 5000); // if the next page never loads
+    }, 230); // the stripes have just about slashed in (see slash-in in style.css)
   });
-  // Returning with the Back button can restore the page mid-sweep.
+  // Put the stripes away once the last one has left the new page.
+  wipe.addEventListener("animationend", function (e) {
+    if (e.animationName === "slash-out" && e.target === e.target.parentNode.lastElementChild) wipe.classList.add("done");
+  });
+  // Coming back with the Back button should not find a menu open or the stripes still on screen.
   window.addEventListener("pageshow", function (e) {
-    if (e.persisted) { root.classList.remove("is-leaving", "is-arriving"); drops.forEach(function (d) { setDrop(d, false); }); setMenu(false); }
+    if (e.persisted) { endLeave(); wipe.classList.add("done"); drops.forEach(function (d) { setDrop(d, false); }); setMenu(false); }
   });
 
   /* ---------- Header lifts off the page once you scroll ---------- */

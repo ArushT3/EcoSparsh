@@ -6,11 +6,12 @@
  *   title: Our Mission
  *   description: ...
  *   nav: mission          (which menu item is highlighted)
+ *   accent: blue          (colour of the sub-headings: marigold | blue | leaf)
  *   ---
  * Macros available inside pages and partials:
  *   {{include:name}}      src/partials/name.html
  *   {{strand:marigold}}   the three-bead strand, in marigold | blue | leaf | white
- *   {{banner:marigold}}   the large strand used at the side of page headers
+ *   {{scene:sunrise}}     the picture in a page header, from scripts/scenes.js
  *   {{heroart}}           the strands of beads filling the right side of the home page hero
  *   {{people}}            100 dots: 12 seniors today, 8 more by 2050
  *   {{dots:1/7}}          a row of dots with the first n filled
@@ -20,6 +21,8 @@
  */
 const fs = require("fs");
 const path = require("path");
+
+const scenes = require("./scenes");
 
 const root = path.join(__dirname, "..");
 const read = (...p) => fs.readFileSync(path.join(root, "src", ...p), "utf8");
@@ -75,7 +78,10 @@ function getPerson(id) {
 const macros = {
   include: (name) => read("partials", `${name}.html`),
   strand: (colour) => strand(colour, "strand"),
-  banner: (colour) => strand(colour, "banner-strand"),
+  scene: (name) => {
+    if (!scenes[name]) throw new Error(`Unknown scene "${name}". See scripts/scenes.js`);
+    return scenes[name]();
+  },
   heroart: () => heroArt(),
   people: () =>
     Array.from({ length: 100 }, (_, i) =>
@@ -113,8 +119,7 @@ for (const file of fs.readdirSync(path.join(root, "src", "pages"))) {
   if (!m) throw new Error(`${file} is missing its header block`);
   const vars = Object.fromEntries(m[1].split("\n").map((l) => [l.slice(0, l.indexOf(":")).trim(), l.slice(l.indexOf(":") + 1).trim()]));
   vars.pagetitle = file === "index.html" ? vars.title : `${vars.title} | ECO Sparsh`;
-  // Sub-headings take the colour of the page's banner strand.
-  vars.accent = (m[2].match(/\{\{banner:(\w+)\}\}/) || [, "blue"])[1];
+  vars.accent = vars.accent || "blue";
   let html = render(layout.replace("{{content}}", () => m[2].replace(/<!--[\s\S]*?-->/g, "").trim()), vars);
   // Highlight the current page in the menu.
   html = html.replace(new RegExp(`data-nav="${vars.nav}"`, "g"), `data-nav="${vars.nav}" data-current`);

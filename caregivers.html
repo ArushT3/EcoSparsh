@@ -11,10 +11,11 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script>
   document.documentElement.classList.add("js");
-  try { if (sessionStorage.getItem("wipe")) { sessionStorage.removeItem("wipe"); document.documentElement.classList.add("is-arriving"); } } catch (e) {}
+  try { if (sessionStorage.getItem("wipe")) { sessionStorage.removeItem("wipe"); document.documentElement.classList.add("is-arriving"); setTimeout(function () { document.documentElement.classList.add("arrived"); }, 2000); } } catch (e) {}
 </script>
 </head>
 <body class="accent-blue">
@@ -55,7 +56,7 @@
 </header>
 
 <main id="main" tabindex="-1">
-<section class="page-head bg-blue-tint"><svg class="banner-strand" viewBox="0 0 383 352" fill="none" stroke="#2F8FC4" stroke-width="124" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M62 62l35 38"/><path d="M174 157l35 38"/><path d="M286 252l35 38"/></svg>
+<section class="page-head bg-blue-tint"><svg class="scene " viewBox="0 0 800 560" preserveAspectRatio="xMidYMid meet" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g transform="translate(430 330)"><g class="s-bloom" style="--i:2;"><circle r="330" stroke="#B4DBEF" stroke-width="30" stroke-dasharray="0 57.6"/></g><g class="s-bloom" style="--i:3;"><circle r="425" stroke="#CFE7F4" stroke-width="34" stroke-dasharray="0 66.8"/></g><g class="s-bloom" style="--i:4;"><circle r="530" stroke="#D8ECF7" stroke-width="40" stroke-dasharray="0 75.7"/></g></g><g class="s-rise" style="--i:0;"><g transform="translate(345 150) scale(1.25)"><path d="M0 175L0 900" stroke="#2F8FC4" stroke-width="190"/><circle cx="0" cy="0" r="66" fill="#C98A55"/><path d="M-50 -20A54 54 0 0 1 50 -20" stroke="#0A3A4F" stroke-width="28"/></g></g><g class="s-rise" style="--i:1;"><g transform="translate(530 262) scale(1.08)"><path d="M0 175L0 900" stroke="#F09A36" stroke-width="190"/><circle cx="0" cy="0" r="66" fill="#D39A66"/><circle cx="0" cy="-74" r="27" fill="#A9BCC6"/><path d="M-52 -16A54 54 0 0 1 52 -16" stroke="#A9BCC6" stroke-width="30"/></g></g><g class="s-rise" style="--i:0;"><path d="M330 372Q470 470 615 452" stroke="#1B658F" stroke-width="66"/></g><g class="s-rise" style="--i:0;"><circle cx="622" cy="451" r="27" fill="#C98A55"/></g></svg>
   <div class="wrap"><h1>Caregivers</h1>
   <p class="lede">Caregivers are the backbone of healthcare, and are often overlooked. Caring for them is caring for seniors.</p></div>
 </section>
@@ -94,7 +95,7 @@
     <div>
       <h2>Caregivers' Circles</h2>
       <p class="lede mt-5">A community-led group where family caregivers and seniors meet, learn and support one another.</p>
-      <p class="mt-4 max-w-prose">The first circle began at Prestige Oasis, facilitated by Prof. Usha Narayanan. The model has since reached Rotary Bangalore Skyway and other communities.</p>
+      <p class="mt-4 max-w-prose">The first circle began at Prestige Oasis, facilitated by Prof. Usha Narayanan. The model has since reached L&amp;T Raintree, Rotary Bangalore Skyway and other communities.</p>
       <p class="mt-8"><a href="get-involved.html" class="btn btn-primary">Join a Circle</a></p>
     </div>
     <div>

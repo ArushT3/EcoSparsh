@@ -45,20 +45,31 @@
 
   /* Beads */
   .strand { @apply h-9 w-9 shrink-0; }
-  .banner-strand { @apply ml-5 mt-10 block h-14 w-auto sm:ml-8; } /* small and above the title on phones and tablets */
-  @media (min-width: 1024px) { .banner-strand { @apply pointer-events-none absolute m-0; right: -4rem; top: 50%; height: 22rem; transform: translateY(-50%); } }
-  @media (min-width: 1280px) { .banner-strand { height: 30rem; } }
   .hero { @apply relative overflow-hidden bg-ink text-white; }
   .hero-art { @apply block w-full; height: 23rem; }
   @media (min-width: 1024px) { .hero-art { @apply absolute inset-y-0 right-0 h-full; width: 53%; } }
   .hero-art text { font-family: "Anek Latin", sans-serif; font-size: 62px; font-weight: 600; }
   .hero-art .hero-initial { font-size: 92px; font-weight: 700; }
 
-  /* Page header */
-  .page-head { @apply relative overflow-hidden; }
-  .page-head > .wrap { @apply relative pb-14 pt-6 lg:py-20; }
-  .page-head h1 { @apply max-w-[17ch]; }
-  .page-head .lede { @apply mt-5 max-w-[46ch]; }
+  /* Page header: words on the left, a picture made of beads on the right (below, on small screens) */
+  .page-head { @apply relative flex flex-col overflow-hidden; }
+  .page-head > .wrap { @apply relative z-10 pb-6 pt-12 lg:py-16; }
+  .page-head h1 { @apply max-w-[13ch]; }
+  .page-head .lede { @apply mt-5 max-w-[38ch]; }
+  .page-head.on-dark h1, .page-head.on-dark .lede { @apply text-white; }
+  .page-head.on-dark .lede a { @apply text-white hover:text-marigold; }
+  .scene { @apply order-2 block w-full overflow-visible; height: 17rem; }
+  .scene-wide { width: 43.7rem; margin-left: calc(50vw - 31.6rem); max-width: none; }
+  .scene text { font-family: "Anek Latin", sans-serif; font-size: 42px; font-weight: 600; text-anchor: middle; }
+  .scene-link path { transition: stroke-width 0.2s; }
+  .scene-link:hover text, .scene-link:focus-visible text { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  @media (max-width: 1023px) { .scene .wide-only { display: none; } }
+  @media (min-width: 640px) { .scene { height: 22rem; } .scene-wide { width: 56.6rem; margin-left: calc(50vw - 40.9rem); } }
+  @media (min-width: 1024px) {
+    .page-head { @apply justify-center; min-height: 30rem; }
+    .scene { @apply absolute inset-y-0 right-0 m-0 h-full; width: 52%; }
+    .scene-wide { @apply m-0 w-full; }
+  }
 
   /* Rows: title on the left, explanation on the right */
   .rows > * { @apply relative grid gap-x-10 gap-y-2 py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]; }
@@ -117,6 +128,7 @@
 .dropdown [aria-current] { @apply bg-blue-tint; }
 
 @media (max-width: 1279px) {
+  .nav-dots { display: none; }
   .site-header > div { @apply flex-wrap; }
   .site-nav { @apply basis-full pb-4; max-height: calc(100vh - 6rem); overflow-y: auto; }
   .js .site-nav:not(.is-open) { display: none; }
@@ -135,8 +147,12 @@
   .site-nav > ul > li > .nav-item { @apply relative flex items-center gap-1.5 whitespace-nowrap rounded-full py-2.5 text-[1.12rem] font-medium leading-none transition-colors duration-200 hover:bg-blue-tint; }
   /* The current page is marked with a strand of three beads, from the logo. */
   .site-nav > ul > li > .nav-item[data-current] { @apply font-semibold; }
-  .site-nav > ul > li > .nav-item[data-current]::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 38px; height: 6px; transform: translateX(-50%);
-    background: linear-gradient(#F09A36 0 0) 0 0 / 12px 6px no-repeat, linear-gradient(#2F8FC4 0 0) 13px 0 / 12px 6px no-repeat, linear-gradient(#7ED957 0 0) 26px 0 / 12px 6px no-repeat; border-radius: 6px; }
+  .nav-dots, html:not(.js) .site-nav > ul > li > .nav-item[data-current]::after { content: ""; position: absolute; width: 38px; height: 6px; border-radius: 6px;
+    background: linear-gradient(#F09A36 0 0) 0 0 / 12px 6px no-repeat, linear-gradient(#2F8FC4 0 0) 13px 0 / 12px 6px no-repeat, linear-gradient(#7ED957 0 0) 26px 0 / 12px 6px no-repeat; }
+  html:not(.js) .site-nav > ul > li > .nav-item[data-current]::after { left: calc(50% - 19px); bottom: -5px; }
+  /* js/main.js adds one .nav-dots and glides it from page to page. */
+  .site-nav { position: relative; }
+  .nav-dots { left: 0; top: 0; pointer-events: none; }
   .nav-cta { white-space: nowrap; padding-inline: 1.25rem; }
   .has-dropdown { position: relative; }
   .dropdown { @apply absolute left-1/2 top-full rounded-[1.75rem] bg-white p-4; width: 26rem; margin-top: 1.1rem; box-shadow: 0 24px 60px -12px rgb(7 44 61 / 0.32), 0 0 0 1px rgb(10 58 79 / 0.08);
@@ -159,12 +175,15 @@
 .meter i { display: block; height: 100%; border-radius: 1rem; background: #1B658F; width: var(--v); transform-origin: left; }
 
 /* ---------- Motion ---------- */
-.wipe { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none; visibility: hidden; }
-.wipe > div { position: absolute; left: 50%; top: 50%; width: 280vmax; height: 170vmax; margin: -85vmax 0 0 -140vmax; transform: rotate(41deg); }
-.wipe i { position: absolute; left: 0; right: 0; height: 35%; border-radius: 999vmax; transform: translateX(-102%); }
-.wipe i:nth-child(1) { top: 0; background: #F09A36; --d: 0ms; }
-.wipe i:nth-child(2) { top: 32.5%; background: #2F8FC4; --d: 60ms; z-index: 1; }
-.wipe i:nth-child(3) { top: 65%; background: #7ED957; --d: 30ms; }
+/* Page change, in three steps: the old page clears, three thick stripes slash down across the empty
+   screen one after another, and then the new page appears piece by piece.
+   They run underneath the menu, which stays still while its three dots glide to the new page. --t is how thick they are, --gap the space between them. */
+.wipe { --t: clamp(3.9rem, 10vw, 11.75rem); --gap: calc(var(--t) * 0.7); --long: calc(120vh + 40vmax); position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; visibility: hidden; }
+.wipe > div { position: absolute; left: 50%; top: 50%; width: var(--long); height: calc(var(--t) * 3 + var(--gap) * 2); margin: calc(var(--t) * -1.5 - var(--gap)) 0 0 calc(var(--long) / -2); transform: rotate(122deg); }
+.wipe i { position: absolute; left: 0; right: 0; height: var(--t); border-radius: 99rem; transform: translateX(-101%); }
+.wipe i:nth-child(1) { bottom: 0; background: #F09A36; --d: 0ms; }
+.wipe i:nth-child(2) { bottom: calc(var(--t) + var(--gap)); background: #2F8FC4; --d: 25ms; }
+.wipe i:nth-child(3) { top: 0; background: #7ED957; --d: 50ms; }
 
 [data-count] { font-variant-numeric: tabular-nums; }
 .site-header { transition: box-shadow 0.3s; }
@@ -192,15 +211,39 @@
   a.lift:hover { transform: translateY(-4px); }
   .strand { transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.6, 1); }
   .drop-item:hover .strand, article:hover > div .strand { transform: translate(4px, 4px) scale(1.1); }
-  .is-leaving .wipe, .is-arriving .wipe { visibility: visible; }
-  .is-leaving .wipe i { animation: wipe-in 380ms var(--d) cubic-bezier(0.5, 0, 0.2, 1) both; }
-  .is-arriving .wipe i { animation: wipe-out 520ms var(--d) cubic-bezier(0.6, 0, 0.3, 1) both; }
+  .is-arriving .wipe { visibility: visible; }
+  .is-arriving .wipe i { animation: slash-out 280ms calc(var(--d) * 1.4) cubic-bezier(0.5, 0, 0.4, 1) both; }
+  .wipe.done { visibility: hidden; }
+  .is-leaving .wipe { visibility: visible; }
+  .is-leaving .wipe i { animation: slash-in 180ms calc(30ms + var(--d)) cubic-bezier(0.5, 0, 0.3, 1) both; }
+  .is-leaving :is(main, footer) { opacity: 0; transition: opacity 90ms; }
+  .is-arriving :is(main, footer) { animation: appear 0.15s 0.14s backwards; }
+  /* The new page then arrives in order: title, intro, picture, and the first section block by block.
+     .arrived (set by a timer in layout.html) shows everything even if these animations never run. */
+  .is-arriving :is(.page-head, .hero) :is(h1, .lede, .lede + div),
+  .is-arriving main > section:nth-of-type(2) .wrap > :not(.rows),
+  .is-arriving main > section:nth-of-type(2) .rows > * { animation: enter 0.38s calc(var(--from, 0.15s) + var(--n, 0) * 40ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .is-arriving :is(.page-head, .hero) .lede { --n: 1.5; }
+  .is-arriving .hero .lede + div { --n: 3; }
+  .is-arriving :is(.scene, .hero-art) { animation: appear 0.2s 0.2s backwards; }
+  .is-arriving main > section:nth-of-type(2) { --from: 0.26s; }
+  .is-arriving main > section:nth-of-type(2) :is(.wrap, .rows) > :nth-child(2) { --n: 1; }
+  .is-arriving main > section:nth-of-type(2) :is(.wrap, .rows) > :nth-child(3) { --n: 2; }
+  .is-arriving main > section:nth-of-type(2) :is(.wrap, .rows) > :nth-child(n + 4) { --n: 3; }
+  .is-arriving main > section:nth-of-type(2) .rows { --from: 0.3s; }
+  .arrived.is-arriving :is(main, footer, h1, .lede, .lede + div, .scene, .hero-art, .wrap > *, .rows > *) { animation: none !important; }
 
   /* Home: the strands slide along their own diagonal until they line up and touch. */
   .hero-strand { animation: touch 1.2s calc(0.1s + var(--i) * 60ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-  @media (min-width: 1024px) { .banner-strand { animation: strand-in 0.9s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; } }
-  .is-arriving .banner-strand { animation-delay: 0.4s; }
-  .is-arriving .hero-strand { animation-delay: calc(0.35s + var(--i) * 60ms); }
+  /* Page header pictures (scripts/scenes.js) put themselves together once. */
+  .scene { --start: 0.05s; --time: 0.7s; --ease: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .is-arriving .scene { --start: 0.2s; --time: 0.5s; }
+  .s-rise { animation: s-rise var(--time) calc(var(--start) + var(--i) * 50ms) var(--ease) backwards; }
+  .s-drop { animation: s-drop var(--time) calc(var(--start) + var(--i) * 50ms) var(--ease) backwards; }
+  .s-bloom { animation: s-bloom var(--time) calc(var(--start) + var(--i) * 50ms) var(--ease) backwards; }
+  .s-drive { animation: s-drive calc(var(--time) * 1.3) var(--start) var(--ease) backwards; }
+  .s-swing { animation: s-swing var(--time) calc(var(--start) + var(--i) * 60ms) var(--ease) backwards; }
+  .is-arriving .hero-strand { animation-duration: 0.7s; animation-delay: calc(0.2s + var(--i) * 25ms); }
 
   /* Charts fill once, when first scrolled into view. */
   .js .people:not(.seen) .is-2050 { opacity: 0; transform: scale(0.3); }
@@ -209,10 +252,16 @@
   .meter i { transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@keyframes wipe-in { from { transform: translateX(-102%); } to { transform: none; } }
-@keyframes wipe-out { from { transform: none; } to { transform: translateX(102%); } }
+@keyframes slash-in { from { transform: translateX(-101%); } to { transform: none; } }
+@keyframes slash-out { from { transform: none; } to { transform: translateX(101%); } }
+@keyframes enter { from { opacity: 0; transform: translateY(26px); } }
+@keyframes appear { from { opacity: 0; } }
 @keyframes settle { from { opacity: 0.25; transform: translateY(22px); } }
 @keyframes touch { from { transform: translate(calc(var(--dir) * 112px), calc(var(--dir) * 95px)); } }
-@keyframes strand-in { from { transform: translate(-9rem, calc(-50% - 7.8rem)); } }
+@keyframes s-rise { from { transform: translateY(260px); } }
+@keyframes s-drop { from { transform: translateY(-420px); } }
+@keyframes s-bloom { from { transform: scale(0.2); } }
+@keyframes s-drive { from { transform: translateX(-300px); } }
+@keyframes s-swing { from { transform: translateX(calc(var(--dir) * 240px)); } }
 
-@media print { .site-header, .wipe, footer, .banner-strand { display: none; } }
+@media print { .site-header, .wipe, footer, .scene { display: none; } }

@@ -1,7 +1,7 @@
 /** ECO Sparsh design tokens. Colours come from the logo and the profile deck. */
 module.exports = {
   safelist: ["accent-marigold", "accent-blue", "accent-leaf"],
-  content: ["./src/**/*.{html,json}", "./scripts/build.js", "./js/*.js"],
+  content: ["./src/**/*.{html,json}", "./scripts/*.js", "./js/*.js"],
   theme: {
     screens: { sm: "640px", md: "800px", lg: "1024px", nav: "1280px" },
     extend: {

@@ -11,10 +11,11 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script>
   document.documentElement.classList.add("js");
-  try { if (sessionStorage.getItem("wipe")) { sessionStorage.removeItem("wipe"); document.documentElement.classList.add("is-arriving"); } } catch (e) {}
+  try { if (sessionStorage.getItem("wipe")) { sessionStorage.removeItem("wipe"); document.documentElement.classList.add("is-arriving"); setTimeout(function () { document.documentElement.classList.add("arrived"); }, 2000); } } catch (e) {}
 </script>
 </head>
 <body class="accent-blue">
@@ -55,7 +56,7 @@
 </header>
 
 <main id="main" tabindex="-1">
-<section class="page-head bg-blue-tint"><svg class="banner-strand" viewBox="0 0 383 352" fill="none" stroke="#2F8FC4" stroke-width="124" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M62 62l35 38"/><path d="M174 157l35 38"/><path d="M286 252l35 38"/></svg>
+<section class="page-head bg-blue-tint"><svg class="scene " viewBox="0 0 800 560" preserveAspectRatio="xMidYMid meet" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="s-rise" style="--i:0;"><g transform="translate(95 215) scale(0.72)"><path d="M0 175L0 900" stroke="#CFE7F4" stroke-width="190"/><circle cx="0" cy="0" r="66" fill="#B4DBEF"/></g></g><g class="s-rise" style="--i:1;"><g transform="translate(255 150) scale(0.72)"><path d="M0 175L0 900" stroke="#CFE7F4" stroke-width="190"/><circle cx="0" cy="0" r="66" fill="#B4DBEF"/></g></g><g class="s-rise" style="--i:2;"><g transform="translate(420 185) scale(0.72)"><path d="M0 175L0 900" stroke="#CFE7F4" stroke-width="190"/><circle cx="0" cy="0" r="66" fill="#B4DBEF"/></g></g><g class="s-rise" style="--i:0;"><g transform="translate(590 135) scale(0.72)"><path d="M0 175L0 900" stroke="#CFE7F4" stroke-width="190"/><circle cx="0" cy="0" r="66" fill="#B4DBEF"/></g></g><g class="s-rise" style="--i:1;"><g transform="translate(755 200) scale(0.72)"><path d="M0 175L0 900" stroke="#CFE7F4" stroke-width="190"/><circle cx="0" cy="0" r="66" fill="#B4DBEF"/></g></g><g class="s-rise" style="--i:3;"><g transform="translate(175 300) scale(0.86)"><path d="M0 175L0 900" stroke="#7ED957" stroke-width="190"/><circle cx="0" cy="0" r="66" fill="#C98A55"/><path d="M-50 -20A54 54 0 0 1 50 -20" stroke="#0A3A4F" stroke-width="28"/></g></g><g class="s-rise" style="--i:4;"><g transform="translate(505 262) scale(0.86)"><path d="M0 175L0 900" stroke="#1B658F" stroke-width="190"/><circle cx="0" cy="0" r="66" fill="#9C6238"/><circle cx="0" cy="-74" r="27" fill="#0A3A4F"/><path d="M-52 -16A54 54 0 0 1 52 -16" stroke="#0A3A4F" stroke-width="30"/></g></g><g class="s-rise" style="--i:5;"><g transform="translate(345 285) scale(0.86)"><path d="M0 175L0 900" stroke="#F09A36" stroke-width="190"/><circle cx="0" cy="0" r="66" fill="#F2C08C"/><path d="M-50 -20A54 54 0 0 1 50 -20" stroke="#A9BCC6" stroke-width="28"/></g></g><g class="s-rise" style="--i:6;"><g transform="translate(675 295) scale(0.86)"><path d="M0 175L0 900" stroke="#1C7A3E" stroke-width="190"/><circle cx="0" cy="0" r="66" fill="#C98A55"/><circle cx="0" cy="-74" r="27" fill="#A9BCC6"/><path d="M-52 -16A54 54 0 0 1 52 -16" stroke="#A9BCC6" stroke-width="30"/></g></g></svg>
   <div class="wrap"><h1>The people behind ECO Sparsh</h1>
   <p class="lede">We are volunteers, professionals and Rotarians, working together as an initiative of Rotary Bangalore Oasis.</p></div>
 </section>
