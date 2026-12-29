@@ -12,6 +12,7 @@
  *   {{include:name}}      src/partials/name.html
  *   {{strand:marigold}}   the three-bead strand, in marigold | blue | leaf | white
  *   {{scene:sunrise}}     the picture in a page header, from scripts/scenes.js
+ *   {{thumb:sunrise}}     the same picture as a small, still one, for the guide on the home page
  *   {{heroart}}           the strands of beads filling the right side of the home page hero
  *   {{people}}            100 dots: 12 seniors today, 8 more by 2050
  *   {{dots:1/7}}          a row of dots with the first n filled
@@ -82,6 +83,11 @@ const macros = {
     if (!scenes[name]) throw new Error(`Unknown scene "${name}". See scripts/scenes.js`);
     return scenes[name]();
   },
+  // The same picture, still and without its links, for the home page's guide. It moves a little on hover.
+  thumb: (name) => scenes[name]()
+    .replace(/<svg class="scene[^"]*" viewBox="[^"]*" preserveAspectRatio="[^"]*"/, `<svg class="thumb" viewBox="${{ sunrise: "690 60 700 490", pillars: "30 0 800 560", signpost: "30 0 800 560" }[name] || "0 0 800 560"}" preserveAspectRatio="xMidYMid slice"`)
+    .replace(/role="group" aria-label="[^"]*"/, 'aria-hidden="true" focusable="false"')
+    .replace(/<a class="scene-link"[^>]*>/g, "<g>").replace(/<\/a>/g, "</g>"),
   heroart: () => heroArt(),
   people: () =>
     Array.from({ length: 100 }, (_, i) =>

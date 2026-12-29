@@ -12,6 +12,7 @@ nav: home
         <a href="get-involved.html" class="btn btn-primary">Get Involved</a>
         <a href="mission.html" class="btn btn-quiet">Discover Our Mission</a>
       </div>
+      <p class="mt-7 text-[1.1rem]"><a class="text-white underline decoration-2 underline-offset-[6px] hover:text-marigold" href="#guide">Not sure where to start? See everything we offer</a></p>
     </div>
   </div>
   <p class="sr-only">ECO stands for Empathy, Compassion and Outreach.</p>
@@ -20,49 +21,37 @@ nav: home
   {{heroart}}
 </section>
 
-<section class="section bg-marigold-tint">
-  <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-    <div>
-      <h2>Care that reaches the whole family</h2>
-      <p class="lede mt-5">Elder care means help with daily living, companionship, health, medication and emotional support, and specialised care for conditions like dementia and Alzheimer's.</p>
-      <p class="mt-4 max-w-prose">We want every senior to have that care, at home or in assisted living, from caregivers who are well trained and emotionally well themselves.</p>
-    </div>
-    <ul class="space-y-9">
-      <li class="flex gap-5">{{strand:leaf}}<div><h3 class="text-leaf-dark">Mental Wellness</h3><p class="mt-1.5">Depression is common among the elderly, who often feel excluded and isolated once their children have moved on. We meet this need directly.</p></div></li>
-      <li class="flex gap-5">{{strand:blue}}<div><h3 class="text-blue-dark">Caregivers</h3><p class="mt-1.5">We train and support the people who look after seniors facing physical, emotional or cognitive challenges.</p></div></li>
-      <li class="flex gap-5">{{strand:marigold}}<div><h3 class="text-marigold-dark">Community Wellness</h3><p class="mt-1.5">Clean, healthy surroundings bring neighbours together and strengthen the bonds seniors rely on.</p></div></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section">
+<!-- The page tells a story, in this order: the issue, what it does to people, our answer, where to go, join in. -->
+<section class="py-14 md:py-20">
   <div class="wrap">
-    <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+    <div class="grid gap-x-8 gap-y-9 min-[600px]:grid-cols-[1.15fr_1fr] md:grid-cols-[1.3fr_1fr] lg:grid-cols-[1.7fr_1fr] lg:gap-x-16 nav:grid-cols-[1.9fr_1fr]">
+      <div class="flex flex-col gap-7">
       <div>
         <h2>Elder care is a pressing matter for India</h2>
         <p class="lede mt-5">India is growing older, quickly. Families are smaller, children move away for work, and the care that once came from a full house now falls to one or two people.</p>
-        <dl class="mt-9 space-y-6">
-          <div class="flex items-center gap-6"><dt class="order-2 max-w-[24ch] text-[1.15rem] leading-snug">of India's population are seniors today</dt><dd class="w-32 shrink-0 font-display text-[3.6rem] font-semibold leading-none text-[#C76A00] sm:w-40 sm:text-[4.5rem]" data-count>12%</dd></div>
-          <div class="flex items-center gap-6"><dt class="order-2 max-w-[24ch] text-[1.15rem] leading-snug">will be seniors by 2050, one person in every five</dt><dd class="w-32 shrink-0 font-display text-[3.6rem] font-semibold leading-none text-[#C76A00] sm:w-40 sm:text-[4.5rem]" data-count>20%</dd></div>
-        </dl>
       </div>
-      <figure class="mx-auto w-full max-w-[30rem]">
-        <div class="people" role="img" aria-label="Of every 100 people in India, about 12 are seniors today. By 2050 it will be 20.">{{people}}</div>
-        <figcaption class="mt-6 space-y-2">
-          <span class="flex items-center gap-3"><i class="h-4 w-4 shrink-0 rounded-full bg-marigold"></i>12 in every 100 people are seniors today</span>
-          <span class="flex items-center gap-3"><i class="h-4 w-4 shrink-0 rounded-full border-[3px] border-marigold bg-[#FFD9A8]"></i>8 more in every 100 by 2050</span>
-        </figcaption>
-      </figure>
-    </div>
-    <div class="mt-16 border-t-2 border-ink/10 pt-10">
-      <h3>Close to home, in North Bengaluru</h3>
-      <dl class="mt-6 grid gap-8 md:grid-cols-3">
-        <div><dd class="font-display text-[2.4rem] font-semibold leading-none text-blue-dark" data-count>45,000+</dd><dt class="mt-2 max-w-[30ch]">senior citizens live within a 10 km radius</dt></div>
-        <div><dd class="font-display text-[2.4rem] font-semibold leading-none text-blue-dark" data-count>35%</dd><dt class="mt-2 max-w-[30ch]">of them live alone, or with only a spouse</dt></div>
-        <div><dd class="font-display text-[2.4rem] font-semibold leading-none text-blue-dark" data-count>68%</dd><dt class="mt-2 max-w-[30ch]">have no family support for routine medical travel</dt></div>
+      <dl class="grid grid-cols-2 gap-5 lg:gap-10 nav:grid-cols-1 nav:gap-8">
+        <div class="flex flex-col nav:flex-row nav:items-center nav:gap-8"><dt class="order-2 mt-2 max-w-[26ch] text-[1.1rem] leading-snug nav:mt-0 nav:text-[1.3rem]">of India's population are seniors today</dt><dd class="font-display text-[3.6rem] font-semibold leading-none text-[#C76A00] lg:text-[5rem] nav:w-[13rem] nav:text-[6.5rem]" data-count>12%</dd></div>
+        <div class="flex flex-col nav:flex-row nav:items-center nav:gap-8"><dt class="order-2 mt-2 max-w-[26ch] text-[1.1rem] leading-snug nav:mt-0 nav:text-[1.3rem]">will be seniors by 2050, one person in every five</dt><dd class="font-display text-[3.6rem] font-semibold leading-none text-[#C76A00] lg:text-[5rem] nav:w-[13rem] nav:text-[6.5rem]" data-count>20%</dd></div>
       </dl>
-      <p class="mt-8 max-w-prose text-[0.95rem]">The 2050 projection is in line with the <a href="https://india.unfpa.org/en/news/india-ageing-elderly-make-20-population-2050-unfpa-report" target="_blank" rel="noopener">UNFPA India Ageing Report</a>. North Bengaluru figures are from our Rashmi Sarathi project proposal.</p>
+      </div>
+    <figure>
+      <div class="people" role="img" aria-label="Of every 100 people in India, about 12 are seniors today. By 2050 it will be 20.">{{people}}</div>
+      <figcaption class="mt-5 grid gap-2">
+        <span class="flex items-center gap-3"><i class="h-4 w-4 shrink-0 rounded-full bg-marigold"></i>12 in every 100 people are seniors today</span>
+        <span class="flex items-center gap-3"><i class="h-4 w-4 shrink-0 rounded-full border-[3px] border-marigold bg-[#FFD9A8]"></i>8 more in every 100 by 2050</span>
+      </figcaption>
+    </figure>
     </div>
+    <div class="mt-12 grid gap-x-12 gap-y-6 border-t-2 border-ink/10 pt-9 lg:grid-cols-[1fr_3.2fr]">
+      <h3>Close to home, in North Bengaluru</h3>
+      <dl class="grid gap-7 md:grid-cols-3 md:gap-10">
+        <div class="flex flex-col"><dt class="order-2 mt-2">senior citizens live within a 10 km radius</dt><dd class="font-display text-[2.6rem] font-semibold leading-none text-blue-dark" data-count>45,000+</dd></div>
+        <div class="flex flex-col"><dt class="order-2 mt-2">of them live alone, or with only a spouse</dt><dd class="font-display text-[2.6rem] font-semibold leading-none text-blue-dark" data-count>35%</dd></div>
+        <div class="flex flex-col"><dt class="order-2 mt-2">have no family support for routine medical travel</dt><dd class="font-display text-[2.6rem] font-semibold leading-none text-blue-dark" data-count>68%</dd></div>
+      </dl>
+    </div>
+    <p class="mt-8 text-[0.95rem]">The 2050 projection is in line with the <a href="https://india.unfpa.org/en/news/india-ageing-elderly-make-20-population-2050-unfpa-report" target="_blank" rel="noopener">UNFPA India Ageing Report</a>. North Bengaluru figures are from our Rashmi Sarathi project proposal.</p>
   </div>
 </section>
 
@@ -79,13 +68,56 @@ nav: home
   </div>
 </section>
 
-<section class="section bg-marigold-tint">
-  <div class="wrap max-w-[56rem] text-center">
-    <h2>Join us in building a more graceful way to age</h2>
-    <p class="lede mx-auto mt-5">Whether you can give time, resources or your voice, there is a place for you in this work.</p>
-    <div class="mt-8 flex flex-wrap justify-center gap-4">
-      <a href="get-involved.html" class="btn btn-primary">Donate or Volunteer</a>
-      <a href="projects.html" class="btn btn-quiet">See Our Projects</a>
+<section class="section bg-leaf-tint">
+  <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+    <div>
+      <h2>Care that reaches the whole family</h2>
+      <p class="lede mt-5">This is why ECO Sparsh exists. Elder care means help with daily living, companionship, health, medication and emotional support, and specialised care for conditions like dementia and Alzheimer's.</p>
+      <p class="mt-4 max-w-prose">We want every senior to have that care, at home or in assisted living, from caregivers who are well trained and emotionally well themselves.</p>
     </div>
+    <ul class="space-y-9">
+      <li class="flex gap-5">{{strand:leaf}}<div><h3 class="text-leaf-dark">Mental Wellness</h3><p class="mt-1.5">Depression is common among the elderly, who often feel excluded and isolated once their children have moved on. We meet this need directly.</p><p class="mt-2"><a href="mental-health.html">More about mental health</a></p></div></li>
+      <li class="flex gap-5">{{strand:blue}}<div><h3 class="text-blue-dark">Caregivers</h3><p class="mt-1.5">We train and support the people who look after seniors facing physical, emotional or cognitive challenges.</p><p class="mt-2"><a href="caregivers.html">More about caregivers</a></p></div></li>
+      <li class="flex gap-5">{{strand:marigold}}<div><h3 class="text-marigold-dark">Community Wellness</h3><p class="mt-1.5">Clean, healthy surroundings bring neighbours together and strengthen the bonds seniors rely on.</p><p class="mt-2"><a href="projects.html">See our community work</a></p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- GUIDE. Every page can be reached from here, for visitors who do not use the menu. Add new pages here too. -->
+<section id="guide" class="section">
+  <div class="wrap">
+    <h2>What are you looking for?</h2>
+    <p class="lede mt-4">Here is where to find each kind of help. Choose a picture to open its page.</p>
+    <ul class="mt-9 grid gap-4 md:gap-6 lg:grid-cols-2">
+      <li><a class="guide guide-big" href="directories.html"><span class="guide-pic bg-leaf-tint">{{thumb:signpost}}</span><span class="guide-text"><b>A helpline or a service</b><span>Emergency numbers, helplines, and elder care and healthcare contacts.</span><em>Go to Directories</em></span></a></li>
+      <li><a class="guide guide-big" href="elder-care.html"><span class="guide-pic bg-marigold-tint">{{thumb:bench}}</span><span class="guide-text"><b>Care for a senior</b><span>Healthy, independent living, Senior Circles, and our senior care van.</span><em>Go to Elder Care</em></span></a></li>
+      <li><a class="guide guide-big" href="caregivers.html"><span class="guide-pic bg-blue-tint">{{thumb:embrace}}</span><span class="guide-text"><b>Help for a caregiver</b><span>Training, Caregivers' Circles, guidance and respite.</span><em>Go to Caregivers</em></span></a></li>
+      <li><a class="guide guide-big" href="mental-health.html"><span class="guide-pic bg-leaf-tint">{{thumb:growth}}</span><span class="guide-text"><b>Mental health support</b><span>Counselling, support groups and memory cafés, for grief, loneliness and stress.</span><em>Go to Mental Health</em></span></a></li>
+    </ul>
+    <h3 class="mt-14 text-[1.6rem]">Get to know ECO Sparsh</h3>
+    <ul class="mt-6 grid gap-4 md:grid-cols-3 md:gap-x-6 md:gap-y-9">
+      <li><a class="guide" href="projects.html"><span class="guide-pic bg-ink">{{thumb:van}}</span><span class="guide-text"><b>Projects &amp; Activities</b><span>What we have done so far, and what we run regularly.</span></span></a></li>
+      <li><a class="guide" href="events.html"><span class="guide-pic bg-ink">{{thumb:sunrise}}</span><span class="guide-text"><b>On the Horizon</b><span>The camps, talks and get-togethers we are planning next.</span></span></a></li>
+      <li><a class="guide" href="mission.html"><span class="guide-pic bg-blue-tint">{{thumb:hill}}</span><span class="guide-text"><b>Our Mission</b><span>What we are working towards, and why it matters.</span></span></a></li>
+      <li><a class="guide" href="pillars.html"><span class="guide-pic bg-blue-tint">{{thumb:pillars}}</span><span class="guide-text"><b>Our Pillars</b><span>The three kinds of care behind everything we do.</span></span></a></li>
+      <li><a class="guide" href="organisation.html"><span class="guide-pic bg-blue-tint">{{thumb:people}}</span><span class="guide-text"><b>Our Team</b><span>The people who run ECO Sparsh.</span></span></a></li>
+      <li><a class="guide" href="stakeholders.html"><span class="guide-pic bg-leaf-tint">{{thumb:together}}</span><span class="guide-text"><b>Stakeholders</b><span>The Rotary clubs and partners who work with us.</span></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="relative overflow-hidden bg-marigold-tint">
+  <div class="wrap grid items-end gap-x-16 lg:grid-cols-[1.1fr_1fr]">
+    <div class="py-16 md:py-24">
+      <h2>Join us in building a more graceful way to age</h2>
+      <p class="lede mt-5">Whether you can give time, resources or your voice, there is a place for you in this work.</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="get-involved.html#donate" class="btn btn-primary">Donate</a>
+        <a href="get-involved.html#volunteer" class="btn btn-quiet">Volunteer</a>
+        <a href="get-involved.html#partner" class="btn btn-quiet">Partner With Us</a>
+        <a href="get-involved.html#contact" class="btn btn-quiet">Contact Us</a>
+      </div>
+    </div>
+    <div class="h-64 sm:h-80 lg:h-[26rem] [&>svg]:overflow-visible">{{thumb:hands}}</div>
   </div>
 </section>
