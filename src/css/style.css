@@ -46,12 +46,12 @@
   /* Beads */
   .strand { @apply h-9 w-9 shrink-0; }
   .hero { @apply relative overflow-hidden bg-ink text-white; }
-  .hero-art { @apply block w-full; height: 23rem; }
-  @media (min-width: 1024px) { .hero-art { @apply absolute inset-y-0 right-0 h-full; width: 53%; } }
-  .hero-art text { font-family: "Anek Latin", sans-serif; font-size: 62px; font-weight: 600; }
-  .hero-art .hero-initial { font-size: 92px; font-weight: 700; }
+  .hero-art { @apply mb-12 ml-5 block overflow-visible sm:ml-8; width: calc(100% - 1.25rem); height: clamp(14rem, 62vw, 23rem); }
+  @media (min-width: 1024px) { .hero-art { @apply absolute right-0 m-0; top: 50%; width: 52%; height: 23.5rem; transform: translateY(-50%); } }
+  .hero-art text { font-family: "Anek Latin", sans-serif; font-size: 60px; font-weight: 600; }
+  .hero-art .hero-initial { font-size: 80px; font-weight: 700; }
 
-  /* Page header: words on the left, a picture made of beads on the right (below, on small screens) */
+  /* Page header: words on the left, a photo or a picture made of beads on the right (below, on small screens) */
   .page-head { @apply relative flex flex-col overflow-hidden; }
   .page-head > .wrap { @apply relative z-10 pb-6 pt-12 lg:py-16; }
   .page-head h1 { @apply max-w-[13ch]; }
@@ -69,6 +69,14 @@
     .page-head { @apply justify-center; min-height: 30rem; }
     .scene { @apply absolute inset-y-0 right-0 m-0 h-full; width: 52%; }
     .scene-wide { @apply m-0 w-full; }
+  }
+
+  /* Photos keep their own shape at every width, so nobody at the edge of a group is cut off. */
+  .head-photo { @apply order-2 mx-5 mb-12 mt-4 block h-auto rounded-[2rem] sm:mx-8; width: calc(100% - 2.5rem); }
+  @media (min-width: 640px) { .head-photo { width: calc(100% - 4rem); } }
+  @media (min-width: 1024px) {
+    .head-photo { @apply absolute m-0; top: 50%; right: max(2rem, calc(50% - 36rem)); width: min(50%, 36.5rem); transform: translateY(-50%); }
+    .head-photo + .wrap > * { max-width: min(44%, 32rem) !important; }
   }
 
   /* Home page guide: picture links to every page. Picture beside the words on phones and for the
@@ -100,6 +108,13 @@
   .rows > *:last-child { @apply border-b-2 border-ink/10; }
   .rows p { @apply max-w-prose text-[1.06rem]; }
   .rows .lede { @apply text-[1.15rem]; }
+
+  /* Pillar pages: a photo beside the pillar's projects. The photo stretches so both sides start and end level. */
+  .pillar-projects { @apply grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16; }
+  .pillar-projects .photo { @apply aspect-[3/2] h-full lg:aspect-auto; }
+  @media (min-width: 1024px) { .pillar-projects .photo { position: absolute; inset: 0; } }
+  .pillar-projects .rows > * { @apply block py-5; }
+  .pillar-projects .rows p { @apply mt-1.5; }
 
   .status { @apply inline-block rounded-full bg-[#CFE7F4] px-3.5 py-1 text-[0.92rem] font-bold leading-snug text-blue-dark; }
   .status-done { @apply bg-[#D5F0C8] text-leaf-dark; }
@@ -248,15 +263,15 @@
   .is-arriving main > section:nth-of-type(2) .rows > * { animation: enter 0.38s calc(var(--from, 0.15s) + var(--n, 0) * 40ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
   .is-arriving :is(.page-head, .hero) .lede { --n: 1.5; }
   .is-arriving .hero .lede + div { --n: 3; }
-  .is-arriving :is(.scene, .hero-art) { animation: appear 0.2s 0.2s backwards; }
+  .is-arriving :is(.scene, .hero-art, .head-photo) { animation: appear 0.2s 0.2s backwards; }
   .is-arriving main > section:nth-of-type(2) { --from: 0.26s; }
   .is-arriving main > section:nth-of-type(2) :is(.wrap, .rows) > :nth-child(2) { --n: 1; }
   .is-arriving main > section:nth-of-type(2) :is(.wrap, .rows) > :nth-child(3) { --n: 2; }
   .is-arriving main > section:nth-of-type(2) :is(.wrap, .rows) > :nth-child(n + 4) { --n: 3; }
   .is-arriving main > section:nth-of-type(2) .rows { --from: 0.3s; }
-  .arrived.is-arriving :is(main, footer, h1, .lede, .lede + div, .scene, .hero-art, .wrap > *, .rows > *) { animation: none !important; }
+  .arrived.is-arriving :is(main, footer, h1, .lede, .lede + div, .scene, .hero-art, .head-photo, .wrap > *, .rows > *) { animation: none !important; }
 
-  /* Home: the strands slide along their own diagonal until they line up and touch. */
+  /* Home: the strands slide sideways until they line up and touch. */
   .hero-strand { animation: touch 1.2s calc(0.1s + var(--i) * 60ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
   /* Page header pictures (scripts/scenes.js) put themselves together once. */
   .scene { --start: 0.05s; --time: 0.7s; --ease: cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -280,24 +295,17 @@
   .s-beat { animation: s-beat 0.95s calc(var(--start) + 0.9s) 4 ease-in-out; }
   .s-hop { animation: s-hop 0.38s var(--start) 4 ease-in-out; }
   .s-thread { animation: s-thread 0.9s calc(var(--start) + var(--i) * 50ms) var(--ease) backwards; }
-  .s-ripple { animation: s-ripple 0.9s calc(var(--start) + 1.2s + var(--i) * 0.11s) 2 ease-in-out; }
-  .s-walk { animation: s-walk 1.8s var(--start) cubic-bezier(0.3, 0.4, 0.5, 1) backwards; }
-  .s-step { animation: s-step 0.6s var(--start) 3 ease-in-out; }
-  .s-tap { animation: s-tap 0.6s var(--start) 3 ease-in-out; }
-  .s-wave { animation: s-wave 0.7s calc(var(--start) + 0.8s) 5 ease-in-out; }
   .s-sway { animation: s-sway 2.2s calc(var(--start) + var(--i) * 0.12s) 2 ease-in-out; }
   .s-drift { animation: s-drift 4.6s var(--start) ease-out backwards; }
   .s-glow { animation: s-glow 0.6s calc(var(--start) + 1.5s) ease-out backwards; }
   /* Small pictures stay still, except for gentle movements while pointed at. */
   .thumb [class^="s-"] { animation: none; }
   .guide:is(:hover, :focus-visible) .s-nod { animation: s-nod 1.8s calc(var(--i) * 0.12s) 2 ease-in-out; }
-  .guide:is(:hover, :focus-visible) .s-wave { animation: s-wave 0.7s 5 ease-in-out; }
   .guide:is(:hover, :focus-visible) .s-rustle { animation: s-rustle 2s calc(var(--i) * 0.12s) 2 ease-in-out; }
   .guide:is(:hover, :focus-visible) .s-flap { animation: s-flap 1.5s calc(var(--i) * 0.12s) 2 ease-in-out; }
   .guide:is(:hover, :focus-visible) .s-hang { animation: s-hang 1.5s calc(var(--i) * 0.12s) 2 ease-in-out; }
   .guide:is(:hover, :focus-visible) .s-rock { animation: s-rock 1.3s 3 ease-in-out; }
   .guide:is(:hover, :focus-visible) .s-beat { animation: s-beat 0.95s 4 ease-in-out; }
-  .guide:is(:hover, :focus-visible) .s-ripple { animation: s-ripple 0.9s calc(var(--i) * 0.11s) 2 ease-in-out; }
   .is-arriving .hero-strand { animation-duration: 0.7s; animation-delay: calc(0.2s + var(--i) * 25ms); }
 
   /* Charts fill once, when first scrolled into view. */
@@ -313,15 +321,11 @@
 @keyframes enter { from { opacity: 0; transform: translateY(26px); } }
 @keyframes appear { from { opacity: 0; } }
 @keyframes settle { from { opacity: 0.25; transform: translateY(22px); } }
-@keyframes touch { from { transform: translate(calc(var(--dir) * 112px), calc(var(--dir) * 95px)); } }
+@keyframes touch { from { transform: translateX(147px); } }
 @keyframes s-rise { from { transform: translateY(260px); } }
 @keyframes s-drop { from { transform: translateY(-420px); } }
 @keyframes s-bloom { from { transform: scale(0.2); } }
 @keyframes s-drive { from { transform: translateX(-300px); } }
-@keyframes s-walk { from { transform: translate(-72px, 58px); } }
-@keyframes s-step { 25% { transform: rotate(calc(var(--dir) * 15deg)); } 75% { transform: rotate(calc(var(--dir) * -15deg)); } }
-@keyframes s-tap { 25% { transform: translateY(-5px) rotate(-13deg); } 60% { transform: rotate(5deg); } }
-@keyframes s-wave { 25% { transform: rotate(calc(var(--dir) * -14deg)); } 75% { transform: rotate(calc(var(--dir) * 12deg)); } }
 @keyframes s-sway { 25% { transform: translate(-1.5px, 0.5px); } 75% { transform: translate(1.5px, -0.5px); } }
 @keyframes s-roll { from { transform: rotate(-374deg); } }
 @keyframes s-nod { 25% { transform: rotate(calc(var(--dir) * 6deg)); } 75% { transform: rotate(calc(var(--dir) * -4deg)); } }
@@ -336,7 +340,6 @@
 @keyframes s-beat { 30% { transform: scale(1.2); } 60% { transform: scale(0.97); } }
 @keyframes s-hop { 50% { transform: translateY(-4px); } }
 @keyframes s-thread { from { transform: translate(560px, calc(var(--dir) * 560px)); } }
-@keyframes s-ripple { 40% { transform: scale(1.12); } }
 @keyframes s-drift { from { transform: translateX(-70px); } }
 @keyframes s-glow { from { opacity: 0.2; } }
 @keyframes s-swing { from { transform: translateX(calc(var(--dir) * 240px)); } }

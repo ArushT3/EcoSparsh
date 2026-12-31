@@ -6,8 +6,8 @@
  *   s-rise (comes up from below), s-bloom (opens out from its own centre), s-drop (comes down),
  *   s-drive (rolls in from the left). `i` sets the order they arrive in.
  * The rest are small movements that play once the picture is up, then stop (see style.css):
- *   s-nod, s-wave, s-palm (heads, arms, hands), s-rustle, s-flap, s-hang, s-fall (leaves and flags),
- *   s-turn (a full turn or less into place), s-rock, s-beat, s-roll, s-hop, s-walk, s-step, s-tap and so on.
+ *   s-nod, s-palm (heads, arms, hands), s-rustle, s-flap, s-hang, s-fall (leaves and flags),
+ *   s-turn (a full turn or less into place), s-rock, s-beat, s-roll, s-hop and so on.
  * They turn around their own 0,0, so put them inside at(x, y, ...) with x, y on the joint. Anything
  * rooted (trunks, stems, posts, forearms) stays still.
  */
@@ -90,29 +90,29 @@ const bun = (colour) => dot(0, -74, 27, colour) + `<path d="M-52 -16A54 54 0 0 1
 const crop = (colour) => `<path d="M-50 -20A54 54 0 0 1 50 -20" stroke="${colour}" stroke-width="28"/>`;
 
 // Mission: a senior and a caregiver walk home hand in hand, up a path to a lit house where friends wave.
+// The people stand still, at the owner's request. Only the sun, cloud, leaves and window light move.
 function hill() {
   const fill = (d, colour) => `<path d="${d}" fill="${colour}"/>`;
   const cloud = (x, y, size) => at(x, y, bead(-50, 0, 60, 0, 34, C.white) + bead(-15, -22, 25, -22, 34, C.white), ` scale(${size})`);
   // Left edge down from the door, along the front, then the right edge back up.
   const path = "M575 262C580 322 604 350 540 386C440 442 236 474 96 660L-30 832H266L400 660C470 570 590 520 650 460C740 370 612 336 605 262Z";
-  const leg = (x, foot, dir, legs) => at(x, 150, part("s-step", 0, line(seg(0, 0, foot, 76), 26, legs) + bead(foot - 2, 86, foot + 12, 86, 18, C.ink), `--dir:${dir}`));
-  const walker = (x, y, size, body, legs, skin, hair) => at(x, y, leg(-17, -7, 1, legs) + leg(17, 9, -1, legs) +
+  const leg = (x, foot, legs) => at(x, 150, line(seg(0, 0, foot, 76), 26, legs) + bead(foot - 2, 86, foot + 12, 86, 18, C.ink));
+  const walker = (x, y, size, body, legs, skin, hair) => at(x, y, leg(-17, -7, legs) + leg(17, 9, legs) +
     bead(0, 64, 0, 130, 82, body) + dot(0, -14, 36, skin) + `<g transform="translate(0 -14) scale(0.545)">${hair}</g>`, ` scale(${size})`);
-  // The cane swings from her hand and comes to rest upright on the path.
-  const cane = at(-121, 118, part("s-tap", 0, line("M-3 123V4Q-3 -12 11 -12", 9, "#8A5532")));
+  const cane = at(-121, 118, line("M-3 123V4Q-3 -12 11 -12", 9, "#8A5532"));
   const pair = walker(-66, 0, 1, C.marigold, C.rust, C.skin1, bun(C.silver)) + walker(66, -16, 1.07, C.blue, C.deepblue, C.skin2, crop(C.ink)) +
     cane + line("M-100 66L-120 112", 24, C.amber) + dot(-121, 120, 13, C.skin1) +
     line("M-32 66L-6 122", 24, C.amber) + line("M30 54L4 122", 24, C.deepblue) + dot(-3, 130, 14, C.skin1) + dot(6, 131, 12, C.skin2) +
     line("M103 54L122 120", 24, C.deepblue) + dot(124, 130, 13, C.skin2);
-  const friend = (x, y, body, skin, hair) => at(x, y, bead(0, 84, 0, 190, 92, body) + [-1, 1].map((d) => at(d * 34, 78, part("s-wave", 0, bead(0, 0, d * 38, -74, 26, body) + dot(d * 40, -82, 15, skin), `--dir:${d}`))).join("") +
+  const friend = (x, y, body, skin, hair) => at(x, y, bead(0, 84, 0, 190, 92, body) + [-1, 1].map((d) => at(d * 34, 78, bead(0, 0, d * 38, -74, 26, body) + dot(d * 40, -82, 15, skin))).join("") +
     dot(0, -8, 40, skin) + `<g transform="translate(0 -8) scale(0.6)">${hair}</g>`, " scale(0.36)");
   const home = fill("M520 150H660V300H520Z", C.white) + line("M500 156L590 82L680 156", 26, C.rust) +
     fill("M566 262V206Q566 182 590 182Q614 182 614 206V262Z", C.marigold) + part("s-glow", 0, line(seg(541, 192, 541, 204) + seg(639, 192, 639, 204), 22, C.amber));
   return scene(at(590, 190, part("s-bloom", 0, dot(0, 0, 172, "#FFE9C4"))) + part("s-drift", 0, cloud(190, 110, 1.1)) +
     bead(742, 330, 742, 170, 18, "#8A5532") + at(742, 160, [[0, -26, 58, C.moss], [-36, 12, 38, C.forest], [38, 10, 40, C.leaf]].map(([x, y, size, c], i) => part("s-sway", i, dot(x, y, size, c))).join("")) + home +
-    part("s-rise", 2, friend(486, 208, C.deepblue, C.skin3, crop(C.silver)) + friend(690, 206, C.marigold, C.skin2, bun(C.silver))) +
+    friend(486, 208, C.deepblue, C.skin3, crop(C.silver)) + friend(690, 206, C.marigold, C.skin2, bun(C.silver)) +
     fill("M-100 720C160 640 330 256 590 256C850 256 1000 520 1700 720V1600H-100Z", C.leaf) + fill(path, "#FFF3DC") +
-    at(338, 290, part("s-walk", 0, pair)));
+    at(338, 290, pair));
 }
 
 // Our Team: a group picture.
@@ -144,7 +144,7 @@ function weave() {
     const down = (i + j) & 1, n = ((down ? j : i) + 9) % 3, l = 27;
     const colour = (down ? [C.leaf, C.forest, C.mint] : [C.blue, C.marigold, C.sky])[n];
     const order = Math.round((x + 330) / 110);
-    cells.push(part("s-thread", order, part("s-ripple", order, bead(-l, down ? -l : l, l, down ? l : -l, 66, colour)), `--dir:${down ? 1 : -1}`).replace(/^/, `<g${y < -290 ? ' class="wide-only"' : ""} transform="translate(${r1(x)} ${r1(y)})">`) + "</g>");
+    cells.push(part("s-thread", order, bead(-l, down ? -l : l, l, down ? l : -l, 66, colour), `--dir:${down ? 1 : -1}`).replace(/^/, `<g${y < -290 ? ' class="wide-only"' : ""} transform="translate(${r1(x)} ${r1(y)})">`) + "</g>");
   }
   return scene(at(450, 280, cells.join("")));
 }

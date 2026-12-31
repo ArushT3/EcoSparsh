@@ -16,6 +16,9 @@
  *   {{heroart}}           the strands of beads filling the right side of the home page hero
  *   {{people}}            100 dots: 12 seniors today, 8 more by 2050
  *   {{dots:1/7}}          a row of dots with the first n filled
+ *   {{photo:name}}        a photo in a page header, from src/data/photos.json and images/headers/.
+ *                         To go back to the drawn picture, use {{scene:name}} in its place
+ *   {{phototile:name}}    the same photo, small, for the guide on the home page
  *   {{person:id}}         photo, name and role from src/data/team.json
  *   {{bio:id}}            the same plus the biography
  *   {{title}} etc.        values from the header block
@@ -28,6 +31,7 @@ const scenes = require("./scenes");
 const root = path.join(__dirname, "..");
 const read = (...p) => fs.readFileSync(path.join(root, "src", ...p), "utf8");
 const team = JSON.parse(read("data", "team.json"));
+const photos = JSON.parse(read("data", "photos.json"));
 
 const FILL = { marigold: "#F09A36", blue: "#2F8FC4", leaf: "#7ED957", white: "#FFFFFF" };
 
@@ -37,33 +41,24 @@ const strandPath = bead(62, 62) + bead(174, 157) + bead(286, 252);
 const strand = (colour, cls) =>
   `<svg class="${cls}" viewBox="0 0 383 352" fill="none" stroke="${FILL[colour]}" stroke-width="124" stroke-linecap="round" aria-hidden="true" focusable="false">${strandPath}</svg>`;
 
-// Home hero: the logo's lattice of beads, carried on past the edge of the page.
-// Each strand sits 188 units below the last; each bead is one step (112, 95) along it.
+// Home hero: the logo's strands of beads, laid straight so the words are easy to read.
+// Strands sit 146 units apart; each bead is one step (147) along its strand.
 function heroArt() {
-  // Plain strands continue well past the frame, so wide screens are filled without cropping the words.
+  // Three strands of touching beads, one per word, running off the right edge. Each word starts with a larger
+  // initial, so E, C and O line up down the page.
+  // The strands are longer than the viewBox on purpose: they show past it, up to the edge of the hero.
   const strands = [
-    ...[-8, -7, -6, -5, -4].map((row) => ({ row, from: -1 - 2 * row, colour: row % 2 ? "#114A62" : "#0F455C" })),
-    { row: -3, from: 5, colour: "#114A62" },
-    { row: -2, from: 3, colour: "#0F455C" },
-    { row: -1, from: 1, colour: "#14526C" },
-    { row: 0, from: 0, colour: "#F09A36", word: "Empathy", ink: "#072C3D" },
-    { row: 1, from: 0, colour: "#2479AB", word: "Compassion", ink: "#FFFFFF" },
-    { row: 2, from: 0, colour: "#7ED957", word: "Outreach", ink: "#072C3D" },
-    { row: 3, from: -1, colour: "#14526C" },
-    { row: 4, from: -1, colour: "#0F455C" },
+    { colour: "#F09A36", word: "Empathy", ink: "#072C3D" },
+    { colour: "#2479AB", word: "Compassion", ink: "#FFFFFF" },
+    { colour: "#7ED957", word: "Outreach", ink: "#072C3D" },
   ];
-  const groups = strands.map((s) => {
-    const at = (k) => [207 + 112 * k, 98 + 95 * k + 188 * s.row];
+  const groups = strands.map((s, i) => {
+    const y = 62 + 146 * i;
     let d = "";
-    for (let k = s.from; k <= 17; k++) d += `M${at(k).join(" ")}l35 38`;
-    // Each word starts in the first bead with a larger initial, so E, C and O line up down the page.
-    const [x, y] = at(s.from).map((n, axis) => n + [17, 19][axis]);
-    const word = s.word
-      ? `<text transform="translate(${x} ${y}) rotate(40.3)" x="-34" y="24" fill="${s.ink}"><tspan class="hero-initial">${s.word[0]}</tspan>${s.word.slice(1)}</text>`
-      : "";
-    return `<g class="hero-strand" style="--i:${Math.max(0, s.row + 3)};--dir:${s.row % 2 ? -1 : 1}"><path d="${d}" stroke="${s.colour}"/>${word}</g>`;
+    for (let k = 0; k <= 17; k++) d += `M${62 + 147 * k} ${y}h52`;
+    return `<g class="hero-strand" style="--i:${i + 3}"><path d="${d}" stroke="${s.colour}"/><text x="44" y="${y + 24}" fill="${s.ink}"><tspan class="hero-initial">${s.word[0]}</tspan>${s.word.slice(1)}</text></g>`;
   });
-  return `<svg class="hero-art" viewBox="20 20 740 740" preserveAspectRatio="xMinYMid meet" fill="none" stroke-width="124" stroke-linecap="round" aria-hidden="true" focusable="false">${groups.join("")}</svg>`;
+  return `<svg class="hero-art" viewBox="0 0 520 416" preserveAspectRatio="xMinYMid meet" fill="none" stroke-width="124" stroke-linecap="round" aria-hidden="true" focusable="false">${groups.join("")}</svg>`;
 }
 
 function avatar(p, cls) {
@@ -76,6 +71,11 @@ function getPerson(id) {
   return team[id];
 }
 
+function getPhoto(name) {
+  if (!photos[name]) throw new Error(`Unknown photo "${name}". Add it to src/data/photos.json`);
+  return photos[name];
+}
+
 const macros = {
   include: (name) => read("partials", `${name}.html`),
   strand: (colour) => strand(colour, "strand"),
@@ -83,6 +83,11 @@ const macros = {
     if (!scenes[name]) throw new Error(`Unknown scene "${name}". See scripts/scenes.js`);
     return scenes[name]();
   },
+  photo: (name) => {
+    const p = getPhoto(name);
+    return `<img class="head-photo" src="images/headers/${name}.jpg" srcset="images/headers/${name}-small.jpg 760w, images/headers/${name}.jpg 1400w" sizes="(min-width: 1024px) 640px, 100vw" width="1400" height="${p.height}" alt="${p.alt}">`;
+  },
+  phototile: (name) => getPhoto(name) && `<img class="thumb object-cover" src="images/headers/${name}-small.jpg" alt="" width="760" height="507" loading="lazy">`,
   // The same picture, still and without its links, for the home page's guide. It moves a little on hover.
   thumb: (name) => scenes[name]()
     .replace(/<svg class="scene[^"]*" viewBox="[^"]*" preserveAspectRatio="[^"]*"/, `<svg class="thumb" viewBox="${{ sunrise: "690 60 700 490", pillars: "30 0 800 560", signpost: "30 0 800 560" }[name] || "0 0 800 560"}" preserveAspectRatio="xMidYMid slice"`)

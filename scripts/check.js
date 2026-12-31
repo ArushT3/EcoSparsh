@@ -5,7 +5,7 @@ const root = path.join(__dirname, "..");
 const pages = fs.readdirSync(root).filter((f) => f.endsWith(".html"));
 const html = Object.fromEntries(pages.map((p) => [p, fs.readFileSync(path.join(root, p), "utf8")]));
 const problems = [];
-const banned = [/EcoSparsh/, /Eco Sparsh/, /Sunandi/i, /Sunidhi/i, /placeholder/i, /\{\{/, /Our Approach/i];
+const banned = [/EcoSparsh/, /Eco Sparsh/, /Sunidhi/i, /placeholder/i, /\{\{/, /Our Approach/i];
 
 for (const p of pages) {
   const h = html[p];

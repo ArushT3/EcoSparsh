@@ -83,7 +83,8 @@
   nav.appendChild(dots);
   function spot(item) {
     var a = item.getBoundingClientRect(), n = nav.getBoundingClientRect();
-    return "translate(" + (a.left - n.left + a.width / 2 - 19) + "px, " + (a.bottom - n.top - 1) + "px)";
+    var drop = item.classList.contains("btn") ? 6 : -1; // clear of the Get Involved button, just under the plain names
+    return "translate(" + (a.left - n.left + a.width / 2 - 19) + "px, " + (a.bottom - n.top + drop) + "px)";
   }
   function placeDots() { if (current && desktop.matches) dots.style.transform = spot(current); }
   function glide(from, startedAt) {
